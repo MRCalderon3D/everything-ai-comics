@@ -228,7 +228,8 @@ async function main() {
   let drivers = createDrivers({ fake: true });
   let pick = drivers.pick('plan', settings);
   assert.deepStrictEqual([pick.available, pick.name, pick.fallback], [true, 'claude', false]);
-  assert.strictEqual(drivers.pick('look', settings).model, 'sonnet', 'reviews default to a fast model on Claude');
+  assert.strictEqual(drivers.pick('look', settings).model, 'sonnet', 'reviews default to Sonnet on Claude');
+  assert.strictEqual(drivers.pick('plan', settings).model, 'sonnet', 'planning defaults to Sonnet on Claude, not the account default');
   assert.strictEqual(drivers.pick('draw', settings).name, 'codex');
   drivers = createDrivers({ fake: true, fakeTools: ['codex'] });
   pick = drivers.pick('plan', settings);

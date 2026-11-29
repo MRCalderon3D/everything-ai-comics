@@ -152,6 +152,11 @@ what each tool keeps on disk when it starts (and again when asked through
   without going to the network. The default is the `model` of
   `~/.codex/config.toml`.
 
+A new project plans and reviews with Sonnet on Claude Code, so a long run
+does not spend the account's limits on its largest model. Codex jobs start on
+Codex's own default. Each project keeps its choice in
+`.studio/settings.json`; a field left empty uses the tool's default.
+
 Every model in the answer says where it came from, and a name typed by hand
 is still accepted. The details, file by file, are in
 [docs/api.md](docs/api.md#where-the-model-lists-come-from).

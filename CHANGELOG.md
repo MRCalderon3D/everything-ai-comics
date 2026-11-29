@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Web studio, models: a new project plans with Sonnet on Claude Code
+  (`models.claude.plan: "sonnet"`), as reviews already did, instead of the
+  account's default model. Projects that saved their settings keep what they
+  had.
 - Web studio, editions: a final build into an edition that was first built
   as a draft (same pages, so the edition is reused) removes that edition's
   `-DRAFT` files, which were listed beside the final ones. A draft edition

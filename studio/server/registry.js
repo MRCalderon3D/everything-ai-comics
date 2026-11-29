@@ -24,7 +24,7 @@ const DEFAULT_SETTINGS = {
   language: 'en',
   drivers: { plan: 'claude', look: 'claude', draw: 'codex' },
   models: {
-    claude: { plan: null, look: 'sonnet' },
+    claude: { plan: 'sonnet', look: 'sonnet' },
     codex: { plan: null, look: null, draw: null },
   },
   repair_limit: null,
