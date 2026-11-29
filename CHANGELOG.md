@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Web studio, character sheets: a character with several approved wardrobe
+  sheets (one per outfit) showed only the last one by name; the others
+  vanished from the screen, though they stayed approved and in use. Every
+  approved master is now shown (`sheets.<kind>.masters`), and approving a
+  candidate warns about a replacement only when a master of the same outfit
+  (the same `base`) exists. The place screen follows the same rule.
 - Web studio, models: a new project plans with Sonnet on Claude Code
   (`models.claude.plan: "sonnet"`), as reviews already did, instead of the
   account's default model. Projects that saved their settings keep what they

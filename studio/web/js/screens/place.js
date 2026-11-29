@@ -52,7 +52,7 @@ export function view(ctx, { kind, data }) {
     data.image
       ? frame(data.image, { alt: name, onclick: () => openViewer(viewerItems(all), all[0] && all[0].id) })
       : h('div', { class: 'art-empty' }, h('h2', null, t('place.no_image_title')), h('p', null, t('place.no_image_body'))),
-    all.length ? assetGrid(ctx, all.filter((a) => !a.promoted_to), { all, masterOf: (s) => assets.masters.some((m) => m.sheet === s && m.status === 'approved') }) : null,
+    all.length ? assetGrid(ctx, all.filter((a) => !a.promoted_to), { all, masterOf: (s, a) => assets.masters.some((m) => m.sheet === s && m.status === 'approved' && (!a || !a.base || m.base === a.base)) }) : null,
     lookOk
       ? panel(t('handoff.title'), handoff(ctx, `ent:${data.id}`, { entity: data.id, sheet }, { intro: t('place.handoff_intro') }))
       : notice('info', t('characters.look_first')));

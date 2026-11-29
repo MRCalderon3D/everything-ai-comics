@@ -89,6 +89,29 @@ async function main() {
     const checks = Object.fromEntries(r.body.sheets.expressions.candidates.map((c) => [c.id, c.check && c.check.verdict]));
     assert.deepStrictEqual(checks, { CHAR_LIA_EXPR_V01: 'flagged', CHAR_LIA_EXPR_V02: 'pass' });
 
+    // --- 3b. one approved wardrobe master per outfit, all of them shown -----------------------
+    const wardrobeFile = path.join(root, 'characters', 'CHAR_LIA', 'wardrobe.yaml');
+    const wardrobe = yaml.parse(fs.readFileSync(wardrobeFile, 'utf8'));
+    const outfit = (wid, description) => ({ id: wid, description, layers: [description], accessories: [], hands: 'bare', references: [], used_in: [] });
+    wardrobe.outfits.push(outfit('WARD_LIA_GYM', 'gym clothes'), outfit('WARD_LIA_GYM_WET', 'wet gym clothes'), outfit('WARD_LIA_ARMOR', 'leather armor'));
+    fs.writeFileSync(wardrobeFile, yaml.stringify(wardrobe));
+    const approvedWardrobe = [];
+    for (const wid of ['WARD_LIA_GYM', 'WARD_LIA_ARMOR']) {
+      job = done(await s.runOp(id, 'character.sheet', { character: 'CHAR_LIA', sheet: 'wardrobe', outfit: wid }), `wardrobe ${wid}`);
+      r = await s.api('POST', `${P}/approve/asset`, { candidate: job.result.sheet.candidate_id });
+      assert.strictEqual(r.status, 200, JSON.stringify(r.body));
+      approvedWardrobe.push(job.result.sheet.candidate_id.replace(/_V(\d{2})$/, '_MASTER_V$1'));
+    }
+    job = done(await s.runOp(id, 'character.sheet', { character: 'CHAR_LIA', sheet: 'wardrobe', outfit: 'WARD_LIA_GYM_WET' }), 'wardrobe WARD_LIA_GYM_WET');
+    const wetCandidate = job.result.sheet.candidate_id;
+    r = await s.api('GET', `${P}/characters/CHAR_LIA`);
+    const wardrobeGroup = r.body.sheets.wardrobe;
+    assert.deepStrictEqual(wardrobeGroup.masters.map((m) => m.id).sort(), approvedWardrobe.slice().sort(),
+      'every outfit keeps its approved master on the screen, not only the last one by name');
+    assert.deepStrictEqual(wardrobeGroup.masters.map((m) => m.base).sort(), ['CHAR_LIA_WARD_ARMOR', 'CHAR_LIA_WARD_GYM']);
+    const wet = wardrobeGroup.candidates.find((c) => c.id === wetCandidate);
+    assert.strictEqual(wet.base, 'CHAR_LIA_WARD_GYM_WET', 'a candidate names its own sheet, so approving it replaces no other outfit');
+
     // --- 4. the full character sheet ---------------------------------------------------------
     r = await s.api('GET', `${P}/characters/CHAR_LIA`);
     assert.ok(Array.isArray(r.body.sheet_plan.closeups) && r.body.sheet_plan.closeups.length > 0, 'default close-ups from the features');

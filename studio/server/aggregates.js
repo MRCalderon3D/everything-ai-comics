@@ -108,6 +108,9 @@ function entityAssets(project, entityId) {
     const sheet = look && (!tag || tag === 'MASTER') ? 'look' : (SHEET_BY_TAG[tag] || (registered && registered.kind) || 'sheet');
     const entry = {
       id: stem,
+      // The sheet a file belongs to: its name without the version and without _MASTER.
+      // Two outfits (CHAR_X_WARD_GYM, CHAR_X_WARD_GYM_WET) are two sheets of one kind.
+      base: stem.replace(/_V\d{2}$/, '').replace(/_MASTER$/, ''),
       entity: entityId,
       sheet,
       version: parseInt(stem.slice(-2), 10),
@@ -570,8 +573,11 @@ function character(project, id) {
   // Each candidate carries the identity check it had against the master, when it was drawn from one.
   for (const c of assets.candidates) c.check = identity.checkOf(project, c.id);
   for (const kind of ['model', 'turnaround', 'expressions', 'wardrobe', 'detail']) {
+    // A kind can hold several sheets at once (one wardrobe sheet per outfit), each with its own master.
+    const masters = assets.masters.filter((m) => m.sheet === kind && m.status === 'approved');
     sheets[kind] = {
-      master: assets.masters.filter((m) => m.sheet === kind && m.status === 'approved').pop() || null,
+      master: masters[masters.length - 1] || null,
+      masters,
       candidates: assets.candidates.filter((c) => c.sheet === kind),
     };
   }

@@ -464,7 +464,7 @@ setting is not in the list.
         "note_code": "model.source.fake",
         "note_params": {}
       },
-      "models_detected_at": "2026-11-29T23:06:40Z"
+      "models_detected_at": "2026-11-29T23:45:13Z"
     },
     "codex": {
       "installed": true,
@@ -491,7 +491,7 @@ setting is not in the list.
         "note_code": "model.source.fake",
         "note_params": {}
       },
-      "models_detected_at": "2026-11-29T23:06:40Z"
+      "models_detected_at": "2026-11-29T23:45:13Z"
     }
   },
   "draw": { "available": true, "provider": "codex-cli", "manual": true },
@@ -547,7 +547,7 @@ it starts no session.
         "note_code": "model.source.fake",
         "note_params": {}
       },
-      "models_detected_at": "2026-11-29T23:06:40Z"
+      "models_detected_at": "2026-11-29T23:45:13Z"
     },
     "codex": {
       "installed": true,
@@ -583,7 +583,7 @@ it starts no session.
         "note_code": "model.source.fake",
         "note_params": {}
       },
-      "models_detected_at": "2026-11-29T23:06:40Z"
+      "models_detected_at": "2026-11-29T23:45:13Z"
     }
   }
 }
@@ -874,7 +874,7 @@ job is queued or running.
       "comic_format": "paged",
       "language": "en",
       "created_at": "2026-11-29",
-      "updated_at": "2026-11-29T23:06:41.213Z",
+      "updated_at": "2026-11-29T23:45:14.297Z",
       "image": null,
       "counts": { "pages": 0, "rendered": 0, "passed": 0 },
       "busy": false
@@ -950,7 +950,7 @@ when the conversation starts in guide mode.
     "comic_format": "paged",
     "language": "en",
     "created_at": "2026-11-29",
-    "updated_at": "2026-11-29T23:06:41.213Z",
+    "updated_at": "2026-11-29T23:45:14.297Z",
     "image": null,
     "counts": { "pages": 0, "rendered": 0, "passed": 0 },
     "busy": false
@@ -996,14 +996,14 @@ The project home: per-screen status, the next thing to do, what blocks it.
     "comic_format": "paged",
     "language": "en",
     "created_at": "2026-11-29",
-    "updated_at": "2026-11-29T23:07:16.212Z",
+    "updated_at": "2026-11-29T23:45:49.972Z",
     "image": {
       "path": "issues/ISS_001/cover/renders/CV_001_V03.png",
-      "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/cover/renders/CV_001_V03.png?v=6tsmx2g8fqw",
+      "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/cover/renders/CV_001_V03.png?v=6tsmx2hm1fz",
       "width": 600,
       "height": 900,
       "bytes": 8848,
-      "mtime": "2026-11-29T23:07:07.064Z"
+      "mtime": "2026-11-29T23:45:41.327Z"
     },
     "counts": { "pages": 3, "rendered": 3, "passed": 3 },
     "busy": false,
@@ -1105,11 +1105,11 @@ The project home: per-screen status, the next thing to do, what blocks it.
         "current_render": "CV_001_V03",
         "image": {
           "path": "issues/ISS_001/cover/renders/CV_001_V03.png",
-          "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/cover/renders/CV_001_V03.png?v=6tsmx2g8fqw",
+          "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/cover/renders/CV_001_V03.png?v=6tsmx2hm1fz",
           "width": 600,
           "height": 900,
           "bytes": 8848,
-          "mtime": "2026-11-29T23:07:07.064Z"
+          "mtime": "2026-11-29T23:45:41.327Z"
         },
         "verdict": "fixed",
         "outcome": "pass",
@@ -1144,7 +1144,7 @@ erased. While a job is queued or running the answer is 409 `project_busy`;
 ```json
 {
   "deleted": "overlay-letters",
-  "trash": ".trash/overlay-letters-20261129230729",
+  "trash": ".trash/overlay-letters-20261129234601",
   "note": "The project was moved to the trash folder of the studio home. Nothing was erased.",
   "note_code": "note.trashed",
   "note_params": {}
@@ -1198,12 +1198,12 @@ After a few pages were drawn:
       "job": "look",
       "runs": 5,
       "failed": 0,
-      "average_ms": 8,
-      "per_page_ms": 8,
-      "last_at": "2026-11-29T23:06:55Z",
+      "average_ms": 13,
+      "per_page_ms": 15,
+      "last_at": "2026-11-29T23:45:30Z",
       "kinds": {
-        "sheet.check": { "runs": 1, "average_ms": 10, "per_page_ms": null },
-        "review": { "runs": 4, "average_ms": 8, "per_page_ms": 8 }
+        "sheet.check": { "runs": 1, "average_ms": 6, "per_page_ms": null },
+        "review": { "runs": 4, "average_ms": 15, "per_page_ms": 15 }
       }
     },
     {
@@ -1212,16 +1212,16 @@ After a few pages were drawn:
       "job": "plan",
       "runs": 9,
       "failed": 0,
-      "average_ms": 14,
-      "per_page_ms": 7,
-      "last_at": "2026-11-29T23:06:50Z",
+      "average_ms": 13,
+      "per_page_ms": 8,
+      "last_at": "2026-11-29T23:45:24Z",
       "kinds": {
         "story.propose": { "runs": 3, "average_ms": 9, "per_page_ms": null },
-        "style.define": { "runs": 1, "average_ms": 14, "per_page_ms": null },
-        "character.write": { "runs": 2, "average_ms": 17, "per_page_ms": null },
-        "pages.breakdown": { "runs": 1, "average_ms": 12, "per_page_ms": 4 },
-        "pages.plan": { "runs": 1, "average_ms": 31, "per_page_ms": 10 },
-        "entities.derive": { "runs": 1, "average_ms": 6, "per_page_ms": null }
+        "style.define": { "runs": 1, "average_ms": 12, "per_page_ms": null },
+        "character.write": { "runs": 2, "average_ms": 15, "per_page_ms": null },
+        "pages.breakdown": { "runs": 1, "average_ms": 19, "per_page_ms": 6 },
+        "pages.plan": { "runs": 1, "average_ms": 29, "per_page_ms": 10 },
+        "entities.derive": { "runs": 1, "average_ms": 5, "per_page_ms": null }
       }
     },
     {
@@ -1230,12 +1230,12 @@ After a few pages were drawn:
       "job": "draw",
       "runs": 7,
       "failed": 0,
-      "average_ms": 126,
-      "per_page_ms": 131,
-      "last_at": "2026-11-29T23:06:55Z",
+      "average_ms": 129,
+      "per_page_ms": 126,
+      "last_at": "2026-11-29T23:45:29Z",
       "kinds": {
-        "sheet": { "runs": 3, "average_ms": 120, "per_page_ms": null },
-        "page": { "runs": 4, "average_ms": 131, "per_page_ms": 131 }
+        "sheet": { "runs": 3, "average_ms": 133, "per_page_ms": null },
+        "page": { "runs": 4, "average_ms": 126, "per_page_ms": 126 }
       }
     }
   ]
@@ -1317,7 +1317,7 @@ After a few pages were drawn:
         "note_code": "model.source.fake",
         "note_params": {}
       },
-      "models_detected_at": "2026-11-29T23:06:40Z"
+      "models_detected_at": "2026-11-29T23:45:13Z"
     },
     "codex": {
       "installed": true,
@@ -1353,7 +1353,7 @@ After a few pages were drawn:
         "note_code": "model.source.fake",
         "note_params": {}
       },
-      "models_detected_at": "2026-11-29T23:06:40Z"
+      "models_detected_at": "2026-11-29T23:45:13Z"
     }
   },
   "model_status": {
@@ -1369,7 +1369,7 @@ After a few pages were drawn:
       "failed": 0,
       "average_ms": 9,
       "per_page_ms": null,
-      "last_at": "2026-11-29T23:06:41Z",
+      "last_at": "2026-11-29T23:45:14Z",
       "kinds": { "story.propose": { "runs": 3, "average_ms": 9, "per_page_ms": null } }
     }
   ],
@@ -1508,8 +1508,8 @@ The general options of the project as a flat form, the choices for each, and
     "text": "# production/project.yaml: workspace configuration\n# Schema: schemas/project.schema.json\n# Project: THE_NIGHT_FERRY\n# Ev…",
     "parse_error": null,
     "findings": [],
-    "etag": "b39-1a2298f870c",
-    "mtime": "2026-11-29T23:06:41.804Z",
+    "etag": "b39-1a229b2d2c1",
+    "mtime": "2026-11-29T23:45:14.945Z",
     "url": "/api/projects/the-night-ferry/raw/project.yaml"
   }
 }
@@ -1558,7 +1558,7 @@ after the change.
     "image_provider": "codex-cli"
   },
   "findings": [],
-  "commit": "bd9921435106911bd6449df108da7dfdf2a8daf9"
+  "commit": "f0e932275e699967d78869569b52aa0e16a01f41"
 }
 ```
 <!-- /example:options-put -->
@@ -1618,8 +1618,8 @@ A new project, before anything else:
     },
     "parse_error": null,
     "findings": [],
-    "etag": "17e-1a2298f838e",
-    "mtime": "2026-11-29T23:06:40.910Z",
+    "etag": "17e-1a229b2cf3f",
+    "mtime": "2026-11-29T23:45:14.047Z",
     "url": "/api/projects/the-night-ferry/raw/story/story-bible.yaml"
   },
   "series_plan": {
@@ -1631,8 +1631,8 @@ A new project, before anything else:
     "data": { "title": "The Night Ferry", "issues": ["{…}"] },
     "parse_error": null,
     "findings": [],
-    "etag": "178-1a2298f838f",
-    "mtime": "2026-11-29T23:06:40.911Z",
+    "etag": "178-1a229b2cf41",
+    "mtime": "2026-11-29T23:45:14.049Z",
     "url": "/api/projects/the-night-ferry/raw/story/series-plan.yaml"
   },
   "sources": [
@@ -1640,7 +1640,7 @@ A new project, before anything else:
       "name": "description.md",
       "path": "story/source/description.md",
       "bytes": 115,
-      "mtime": "2026-11-29T23:06:40.908Z",
+      "mtime": "2026-11-29T23:45:14.041Z",
       "url": "/api/projects/the-night-ferry/raw/story/source/description.md"
     }
   ],
@@ -1685,8 +1685,8 @@ After a draft was decided on:
     },
     "parse_error": null,
     "findings": [],
-    "etag": "3d0-1a2298f8531",
-    "mtime": "2026-11-29T23:06:41.329Z",
+    "etag": "3d0-1a229b2d095",
+    "mtime": "2026-11-29T23:45:14.389Z",
     "url": "/api/projects/the-night-ferry/raw/story/story-bible.yaml"
   },
   "series_plan": {
@@ -1698,8 +1698,8 @@ After a draft was decided on:
     "data": { "title": "The Night Ferry", "issues": ["{…}"] },
     "parse_error": null,
     "findings": [],
-    "etag": "178-1a2298f838f",
-    "mtime": "2026-11-29T23:06:40.911Z",
+    "etag": "178-1a229b2cf41",
+    "mtime": "2026-11-29T23:45:14.049Z",
     "url": "/api/projects/the-night-ferry/raw/story/series-plan.yaml"
   },
   "sources": [
@@ -1707,7 +1707,7 @@ After a draft was decided on:
       "name": "description.md",
       "path": "story/source/description.md",
       "bytes": 115,
-      "mtime": "2026-11-29T23:06:40.908Z",
+      "mtime": "2026-11-29T23:45:14.041Z",
       "url": "/api/projects/the-night-ferry/raw/story/source/description.md"
     }
   ],
@@ -1716,7 +1716,7 @@ After a draft was decided on:
   "chat_key": "story",
   "proposals": [
     {
-      "id": "prop_2026112923064177308_c56c",
+      "id": "prop_2026112923451491008_93f2",
       "kind": "suggest",
       "status": "open",
       "title": "Suggestion",
@@ -1724,9 +1724,9 @@ After a draft was decided on:
       "title_params": {},
       "instruction": "Suggest an ending.",
       "summary": "This is the fake assistant. It proposes 3 kind(s) of story text for you to accept or reject.",
-      "created_at": "2026-11-29T23:06:41Z",
-      "updated_at": "2026-11-29T23:06:41Z",
-      "job": "job_2026112923064174907_5def",
+      "created_at": "2026-11-29T23:45:14Z",
+      "updated_at": "2026-11-29T23:45:14Z",
+      "job": "job_2026112923451488107_5a21",
       "tool": "claude",
       "counts": { "parts": 3, "pending": 3, "accepted": 0, "edited": 0, "rejected": 0 }
     },
@@ -1780,17 +1780,18 @@ Asset fields, used for looks, characters, locations and props:
     "frozen": true,
     "master": {
       "id": "LOOK_NOIR_INK_MASTER_V01",
+      "base": "LOOK_NOIR_INK",
       "entity": "LOOK_NOIR_INK",
       "sheet": "look",
       "version": 1,
       "path": "references/style/LOOK_NOIR_INK_MASTER_V01.png",
       "image": {
         "path": "references/style/LOOK_NOIR_INK_MASTER_V01.png",
-        "url": "/api/projects/the-night-ferry/raw/references/style/LOOK_NOIR_INK_MASTER_V01.png?v=665mx2g7z2l",
+        "url": "/api/projects/the-night-ferry/raw/references/style/LOOK_NOIR_INK_MASTER_V01.png?v=665mx2hlk7s",
         "width": 600,
         "height": 900,
         "bytes": 7997,
-        "mtime": "2026-11-29T23:06:45.453Z"
+        "mtime": "2026-11-29T23:45:19.000Z"
       },
       "status": "approved",
       "role": "style",
@@ -1804,17 +1805,18 @@ Asset fields, used for looks, characters, locations and props:
     "candidates": [
       {
         "id": "LOOK_NOIR_INK_V01",
+        "base": "LOOK_NOIR_INK",
         "entity": "LOOK_NOIR_INK",
         "sheet": "look",
         "version": 1,
         "path": "references/style/LOOK_NOIR_INK_V01.png",
         "image": {
           "path": "references/style/LOOK_NOIR_INK_V01.png",
-          "url": "/api/projects/the-night-ferry/raw/references/style/LOOK_NOIR_INK_V01.png?v=665mx2g7z2l",
+          "url": "/api/projects/the-night-ferry/raw/references/style/LOOK_NOIR_INK_V01.png?v=665mx2hlk7s",
           "width": 600,
           "height": 900,
           "bytes": 7997,
-          "mtime": "2026-11-29T23:06:45.453Z"
+          "mtime": "2026-11-29T23:45:19.000Z"
         },
         "status": "candidate",
         "role": null,
@@ -1828,7 +1830,7 @@ Asset fields, used for looks, characters, locations and props:
           "provider": "codex-cli",
           "model": "unreported",
           "status": "succeeded",
-          "created_at": "2026-11-29T23:06:45.352Z",
+          "created_at": "2026-11-29T23:45:18.853Z",
           "prompt_package": "PP_LOOK_NOIR_INK_CODEX-CLI-LOOK",
           "supplied_by_person": false,
           "summary": "Codex saved one 600x900 PNG in 1 s; 1 of 1 reference image(s) passed to the image tool as referenced…",
@@ -1839,17 +1841,18 @@ Asset fields, used for looks, characters, locations and props:
     "references": [
       {
         "id": "LOOK_NOIR_INK_REF_V01",
+        "base": "LOOK_NOIR_INK_REF",
         "entity": "LOOK_NOIR_INK",
         "sheet": "reference",
         "version": 1,
         "path": "references/style/LOOK_NOIR_INK_REF_V01.png",
         "image": {
           "path": "references/style/LOOK_NOIR_INK_REF_V01.png",
-          "url": "/api/projects/the-night-ferry/raw/references/style/LOOK_NOIR_INK_REF_V01.png?v=11dmx2g7xyw",
+          "url": "/api/projects/the-night-ferry/raw/references/style/LOOK_NOIR_INK_REF_V01.png?v=11dmx2hlitf",
           "width": 200,
           "height": 300,
           "bytes": 1345,
-          "mtime": "2026-11-29T23:06:44.024Z"
+          "mtime": "2026-11-29T23:45:17.187Z"
         },
         "status": "approved",
         "role": "style",
@@ -1885,8 +1888,8 @@ Asset fields, used for looks, characters, locations and props:
     "data": null,
     "parse_error": null,
     "findings": [],
-    "etag": "384-1a2298f9183",
-    "mtime": "2026-11-29T23:06:44.483Z",
+    "etag": "384-1a229b2dd67",
+    "mtime": "2026-11-29T23:45:17.671Z",
     "url": "/api/projects/the-night-ferry/raw/style/style-bible.md"
   },
   "style_block": {
@@ -1898,8 +1901,8 @@ Asset fields, used for looks, characters, locations and props:
     "data": null,
     "parse_error": null,
     "findings": [],
-    "etag": "2dd-1a2298f9183",
-    "mtime": "2026-11-29T23:06:44.483Z",
+    "etag": "2dd-1a229b2dd67",
+    "mtime": "2026-11-29T23:45:17.671Z",
     "url": "/api/projects/the-night-ferry/raw/style/style-block.txt",
     "template": false,
     "frozen": true
@@ -1913,8 +1916,8 @@ Asset fields, used for looks, characters, locations and props:
     "data": null,
     "parse_error": null,
     "findings": [],
-    "etag": "47-1a2298f9184",
-    "mtime": "2026-11-29T23:06:44.484Z",
+    "etag": "47-1a229b2dd67",
+    "mtime": "2026-11-29T23:45:17.671Z",
     "url": "/api/projects/the-night-ferry/raw/style/color-script.md"
   },
   "options": "{…}",
@@ -1957,11 +1960,11 @@ sheets waiting for a decision.
       "file": "characters/CHAR_MARA/character.yaml",
       "image": {
         "path": "characters/CHAR_MARA/refs/CHAR_MARA_TURN_MASTER_V01.png",
-        "url": "/api/projects/the-night-ferry/raw/characters/CHAR_MARA/refs/CHAR_MARA_TURN_MASTER_V01.png?v=8bpmx2g80o9",
+        "url": "/api/projects/the-night-ferry/raw/characters/CHAR_MARA/refs/CHAR_MARA_TURN_MASTER_V01.png?v=8bpmx2hlm62",
         "width": 900,
         "height": 900,
         "bytes": 10789,
-        "mtime": "2026-11-29T23:06:47.529Z"
+        "mtime": "2026-11-29T23:45:21.530Z"
       },
       "has_master": true,
       "has_identity": true,
@@ -1998,14 +2001,19 @@ sheets waiting for a decision.
 
 One character: the summary above plus `character` and `wardrobe` (text
 documents), `assets` (`masters`, `candidates`, `references`), `sheets` (per
-kind: `{ master, candidates }` for `model`, `turnaround`, `expressions`,
-`wardrobe`, `detail`), `packages` (compiled sheet prompts), `used_on` (page
+kind: `{ master, masters, candidates }` for `model`, `turnaround`,
+`expressions`, `wardrobe`, `detail`; `masters` holds every approved master of
+the kind, one per outfit for `wardrobe`, and `master` the last of them),
+`packages` (compiled sheet prompts), `used_on` (page
 IDs where the character appears), `look_approved`, `model_versions` (every
 version of the full character sheet, oldest first, a master standing for the
 candidate it was made from) and `sheet_plan` (`closeups` and `poses` as the
 full sheet would show them now, one line each, and `saved` when they come
 from the character file). A candidate drawn from the master carries `check`,
-the identity check it had (`verdict`, `master`, `findings`, `redrawn`).
+the identity check it had (`verdict`, `master`, `findings`, `redrawn`). Every
+image carries `base`, the sheet it belongs to (its ID without the version and
+without `_MASTER`): approving a candidate replaces only an approved master
+with the same `base`.
 
 <!-- example:character -->
 ```json
@@ -2018,11 +2026,11 @@ the identity check it had (`verdict`, `master`, `findings`, `redrawn`).
   "file": "characters/CHAR_MARA/character.yaml",
   "image": {
     "path": "characters/CHAR_MARA/refs/CHAR_MARA_TURN_MASTER_V01.png",
-    "url": "/api/projects/the-night-ferry/raw/characters/CHAR_MARA/refs/CHAR_MARA_TURN_MASTER_V01.png?v=8bpmx2g8…",
+    "url": "/api/projects/the-night-ferry/raw/characters/CHAR_MARA/refs/CHAR_MARA_TURN_MASTER_V01.png?v=8bpmx2hl…",
     "width": 900,
     "height": 900,
     "bytes": 10789,
-    "mtime": "2026-11-29T23:06:47.529Z"
+    "mtime": "2026-11-29T23:45:21.530Z"
   },
   "has_master": true,
   "has_identity": true,
@@ -2059,8 +2067,8 @@ the identity check it had (`verdict`, `master`, `findings`, `redrawn`).
     },
     "parse_error": null,
     "findings": [],
-    "etag": "219-1a2298fa07c",
-    "mtime": "2026-11-29T23:06:48.316Z",
+    "etag": "219-1a229b2efab",
+    "mtime": "2026-11-29T23:45:22.347Z",
     "url": "/api/projects/the-night-ferry/raw/characters/CHAR_MARA/character.yaml"
   },
   "wardrobe": {
@@ -2072,14 +2080,15 @@ the identity check it had (`verdict`, `master`, `findings`, `redrawn`).
     "data": { "character": "CHAR_MARA", "outfits": ["{…}"] },
     "parse_error": null,
     "findings": [],
-    "etag": "149-1a2298f9a1a",
-    "mtime": "2026-11-29T23:06:46.682Z",
+    "etag": "149-1a229b2e8a1",
+    "mtime": "2026-11-29T23:45:20.545Z",
     "url": "/api/projects/the-night-ferry/raw/characters/CHAR_MARA/wardrobe.yaml"
   },
   "assets": {
     "masters": [
       {
         "id": "CHAR_MARA_TURN_MASTER_V01",
+        "base": "CHAR_MARA_TURN",
         "entity": "CHAR_MARA",
         "sheet": "turnaround",
         "version": 1,
@@ -2097,6 +2106,7 @@ the identity check it had (`verdict`, `master`, `findings`, `redrawn`).
     "candidates": [
       {
         "id": "CHAR_MARA_EXPR_V01",
+        "base": "CHAR_MARA_EXPR",
         "entity": "CHAR_MARA",
         "sheet": "expressions",
         "version": 1,
@@ -2116,6 +2126,7 @@ the identity check it had (`verdict`, `master`, `findings`, `redrawn`).
     "references": [
       {
         "id": "CHAR_MARA_REF_V01",
+        "base": "CHAR_MARA_REF",
         "entity": "CHAR_MARA",
         "sheet": "reference",
         "version": 1,
@@ -2130,11 +2141,11 @@ the identity check it had (`verdict`, `master`, `findings`, `redrawn`).
     ]
   },
   "sheets": {
-    "model": { "master": null, "candidates": [] },
-    "turnaround": { "master": "{…}", "candidates": "[1 item]" },
-    "expressions": { "master": null, "candidates": "[1 item]" },
-    "wardrobe": { "master": null, "candidates": [] },
-    "detail": { "master": null, "candidates": [] }
+    "model": { "master": null, "masters": [], "candidates": [] },
+    "turnaround": { "master": "{…}", "masters": "[1 item]", "candidates": "[1 item]" },
+    "expressions": { "master": null, "masters": [], "candidates": "[1 item]" },
+    "wardrobe": { "master": null, "masters": [], "candidates": [] },
+    "detail": { "master": null, "masters": [], "candidates": [] }
   },
   "packages": [
     {
@@ -2249,8 +2260,8 @@ One location: the summary plus `location` and `map` (text documents),
     },
     "parse_error": null,
     "findings": [],
-    "etag": "1db-1a2298fa596",
-    "mtime": "2026-11-29T23:06:49.622Z",
+    "etag": "1db-1a229b2f515",
+    "mtime": "2026-11-29T23:45:23.733Z",
     "url": "/api/projects/the-night-ferry/raw/locations/LOC_MAIN_ROOM/location.yaml"
   },
   "map": {
@@ -2269,8 +2280,8 @@ One location: the summary plus `location` and `map` (text documents),
     },
     "parse_error": null,
     "findings": [],
-    "etag": "230-1a2298fa597",
-    "mtime": "2026-11-29T23:06:49.623Z",
+    "etag": "230-1a229b2f517",
+    "mtime": "2026-11-29T23:45:23.735Z",
     "url": "/api/projects/the-night-ferry/raw/locations/LOC_MAIN_ROOM/map.yaml"
   },
   "screen": {
@@ -2421,8 +2432,8 @@ Page summary fields:
     },
     "parse_error": null,
     "findings": [],
-    "etag": "d1-1a2298fa74f",
-    "mtime": "2026-11-29T23:06:50.063Z",
+    "etag": "d1-1a229b2f6e4",
+    "mtime": "2026-11-29T23:45:24.196Z",
     "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/issue.yaml"
   },
   "planned": { "id": "ISS_001", "number": 1, "title": "Crossing", "page_budget": 3, "status": "planning" },
@@ -2449,11 +2460,11 @@ Page summary fields:
       "renders": 1,
       "image": {
         "path": "issues/ISS_001/pages/PG_001_001/renders/PG_001_001_V01.png",
-        "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/pages/PG_001_001/renders/PG_001_001_V01.png?v=73tmx2g83hs",
+        "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/pages/PG_001_001/renders/PG_001_001_V01.png?v=73tmx2hlpea",
         "width": 600,
         "height": 900,
         "bytes": 9209,
-        "mtime": "2026-11-29T23:06:51.184Z"
+        "mtime": "2026-11-29T23:45:25.714Z"
       },
       "verdict": "pass",
       "outcome": "pass",
@@ -2492,11 +2503,11 @@ Page summary fields:
   },
   "planning": null,
   "added": {
-    "job": "job_202611292306495960x_518a",
-    "ended_at": "2026-11-29T23:06:50Z",
+    "job": "job_202611292345237000x_6dfd",
+    "ended_at": "2026-11-29T23:45:24Z",
     "entities": [
       {
-        "job": "job_202611292306495960x_518a",
+        "job": "job_202611292345237000x_6dfd",
         "id": "LOC_MAIN_ROOM",
         "kind": "location",
         "name": "Main room",
@@ -2613,8 +2624,8 @@ Render fields:
     },
     "parse_error": null,
     "findings": [],
-    "etag": "ea7-1a2298fb7ae",
-    "mtime": "2026-11-29T23:06:54.254Z",
+    "etag": "ea7-1a229b30864",
+    "mtime": "2026-11-29T23:45:28.676Z",
     "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/pages/PG_001_002/page.yaml"
   },
   "plan": {
@@ -2662,7 +2673,7 @@ Render fields:
       "body": "1. The place where this happens: FLAG She hears the crates shift and goes down to the deck. (Mara)\n   [caption…"
     }
   },
-  "plan_approval": { "approved": true, "at": "2026-11-29T23:06:50Z", "stale": false },
+  "plan_approval": { "approved": true, "at": "2026-11-29T23:45:24Z", "stale": false },
   "renders": [
     {
       "id": "PG_001_002_V01",
@@ -2670,11 +2681,11 @@ Render fields:
       "current": false,
       "image": {
         "path": "issues/ISS_001/pages/PG_001_002/renders/PG_001_002_V01.png",
-        "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/pages/PG_001_002/renders/PG_001_002_V01.png?v=74gmx2g84ql",
+        "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/pages/PG_001_002/renders/PG_001_002_V01.png?v=74gmx2hlqjk",
         "width": 600,
         "height": 900,
         "bytes": 9232,
-        "mtime": "2026-11-29T23:06:52.797Z"
+        "mtime": "2026-11-29T23:45:27.200Z"
       },
       "lettered": null,
       "overlay": null,
@@ -2734,7 +2745,7 @@ Render fields:
         "provider": "codex-cli",
         "model": "unreported",
         "status": "rejected",
-        "created_at": "2026-11-29T23:06:52.690Z",
+        "created_at": "2026-11-29T23:45:27.091Z",
         "prompt_package": "PP_PG_001_002_CODEX-CLI",
         "supplied_by_person": false,
         "summary": "Codex saved one 600x900 PNG in 1 s; 3 of 3 reference image(s) passed to the image tool as referenced_image_pat…",
@@ -2747,11 +2758,11 @@ Render fields:
       "current": true,
       "image": {
         "path": "issues/ISS_001/pages/PG_001_002/renders/PG_001_002_V02.png",
-        "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/pages/PG_001_002/renders/PG_001_002_V02.png?v=6wjmx2g85ig",
+        "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/pages/PG_001_002/renders/PG_001_002_V02.png?v=6wjmx2hlrbz",
         "width": 600,
         "height": 900,
         "bytes": 8947,
-        "mtime": "2026-11-29T23:06:53.800Z"
+        "mtime": "2026-11-29T23:45:28.223Z"
       },
       "lettered": null,
       "overlay": null,
@@ -2815,7 +2826,7 @@ Render fields:
         "provider": "codex-cli",
         "model": "unreported",
         "status": "succeeded",
-        "created_at": "2026-11-29T23:06:53.684Z",
+        "created_at": "2026-11-29T23:45:28.108Z",
         "prompt_package": "PP_PG_001_002_CODEX-CLI",
         "supplied_by_person": false,
         "summary": "Codex saved one 600x900 PNG in 1 s; 4 of 4 reference image(s) passed to the image tool as referenced_image_pat…",
@@ -2858,8 +2869,8 @@ Render fields:
     },
     "parse_error": null,
     "findings": [],
-    "etag": "363-1a2298faf76",
-    "mtime": "2026-11-29T23:06:52.150Z",
+    "etag": "363-1a229b30063",
+    "mtime": "2026-11-29T23:45:26.627Z",
     "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/pages/PG_001_002/reference-plan.yaml",
     "entries": [
       {
@@ -2872,11 +2883,11 @@ Render fields:
         "required": true,
         "image": {
           "path": "references/style/LOOK_NOIR_INK_MASTER_V01.png",
-          "url": "/api/projects/the-night-ferry/raw/references/style/LOOK_NOIR_INK_MASTER_V01.png?v=665mx2g7z2l",
+          "url": "/api/projects/the-night-ferry/raw/references/style/LOOK_NOIR_INK_MASTER_V01.png?v=665mx2hlk7s",
           "width": 600,
           "height": 900,
           "bytes": 7997,
-          "mtime": "2026-11-29T23:06:45.453Z"
+          "mtime": "2026-11-29T23:45:19.000Z"
         }
       },
       "... 2 more"
@@ -2924,8 +2935,8 @@ Render fields:
     {
       "panel": "PN_001_002_01",
       "text": "Placeholder: the figures stand left and right of the room and hold nothing, because the text does not say.",
-      "job": "job_202611292306495960x_518a",
-      "at": "2026-11-29T23:06:50Z"
+      "job": "job_202611292345237000x_6dfd",
+      "at": "2026-11-29T23:45:24Z"
     }
   ],
   "chat_key": "page:PG_001_002",
@@ -2962,11 +2973,11 @@ the current render are at the top level, as in a page summary: `verdict`,
       "current": false,
       "image": {
         "path": "issues/ISS_001/cover/renders/CV_001_V01.png",
-        "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/cover/renders/CV_001_V01.png?v=6dwmx2g8dbf",
+        "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/cover/renders/CV_001_V01.png?v=6dwmx2hlyxk",
         "width": 600,
         "height": 900,
         "bytes": 8276,
-        "mtime": "2026-11-29T23:07:03.915Z"
+        "mtime": "2026-11-29T23:45:38.072Z"
       },
       "lettered": null,
       "overlay": null,
@@ -3012,7 +3023,7 @@ the current render are at the top level, as in a page summary: `verdict`,
         "provider": "codex-cli",
         "model": "unreported",
         "status": "succeeded",
-        "created_at": "2026-11-29T23:07:03.782Z",
+        "created_at": "2026-11-29T23:45:37.955Z",
         "prompt_package": "PP_CV_001_CODEX-CLI",
         "supplied_by_person": false,
         "summary": "Codex saved one 600x900 PNG in 1 s; 2 of 2 reference image(s) passed to the image tool as referenced…",
@@ -3024,11 +3035,11 @@ the current render are at the top level, as in a page summary: `verdict`,
   "current_render": "CV_001_V03",
   "image": {
     "path": "issues/ISS_001/cover/renders/CV_001_V03.png",
-    "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/cover/renders/CV_001_V03.png?v=6tsmx2g8fqw",
+    "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/cover/renders/CV_001_V03.png?v=6tsmx2hm1fz",
     "width": 600,
     "height": 900,
     "bytes": 8848,
-    "mtime": "2026-11-29T23:07:07.064Z"
+    "mtime": "2026-11-29T23:45:41.327Z"
   },
   "verdict": "fixed",
   "outcome": "pass",
@@ -3061,8 +3072,8 @@ the current render are at the top level, as in a page summary: `verdict`,
     },
     "parse_error": null,
     "findings": [],
-    "etag": "260-1a2298fed33",
-    "mtime": "2026-11-29T23:07:07.955Z",
+    "etag": "260-1a229b33cfd",
+    "mtime": "2026-11-29T23:45:42.141Z",
     "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/cover/cover.yaml"
   },
   "render_count": 3,
@@ -3123,11 +3134,11 @@ the current render are at the top level, as in a page summary: `verdict`,
         "lettered_file": null,
         "image": {
           "path": "issues/ISS_001/pages/PG_001_001/renders/PG_001_001_V02.png",
-          "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/pages/PG_001_001/renders/PG_001_001_V02.png?v=6vqmx2g898e",
+          "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/pages/PG_001_001/renders/PG_001_001_V02.png?v=6vqmx2hlupt",
           "width": 600,
           "height": 900,
           "bytes": 8918,
-          "mtime": "2026-11-29T23:06:58.622Z"
+          "mtime": "2026-11-29T23:45:32.609Z"
         }
       },
       {
@@ -3137,11 +3148,11 @@ the current render are at the top level, as in a page summary: `verdict`,
         "lettered_file": null,
         "image": {
           "path": "issues/ISS_001/pages/PG_001_002/renders/PG_001_002_V03.png",
-          "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/pages/PG_001_002/renders/PG_001_002_V03.png?v=7kwmx2g8azq",
+          "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/pages/PG_001_002/renders/PG_001_002_V03.png?v=7kwmx2hlwj7",
           "width": 600,
           "height": 900,
           "bytes": 9824,
-          "mtime": "2026-11-29T23:07:00.902Z"
+          "mtime": "2026-11-29T23:45:34.963Z"
         }
       },
       "... 1 more"
@@ -3152,11 +3163,11 @@ the current render are at the top level, as in a page summary: `verdict`,
       "lettered_file": null,
       "image": {
         "path": "issues/ISS_001/cover/renders/CV_001_V03.png",
-        "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/cover/renders/CV_001_V03.png?v=6tsmx2g8fqw",
+        "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/cover/renders/CV_001_V03.png?v=6tsmx2hm1fz",
         "width": 600,
         "height": 900,
         "bytes": 8848,
-        "mtime": "2026-11-29T23:07:07.064Z"
+        "mtime": "2026-11-29T23:45:41.327Z"
       }
     },
     "supersedes": "ED_001_01",
@@ -3180,7 +3191,7 @@ the current render are at the top level, as in a page summary: `verdict`,
         {
           "format": "pdf",
           "file": "editions/ED_001_01/exports/the-night-ferry-001-ed01.pdf",
-          "built_at": "2026-11-29T23:07:09Z",
+          "built_at": "2026-11-29T23:45:43Z",
           "exists": true,
           "bytes": 24459,
           "draft": false,
@@ -3191,7 +3202,7 @@ the current render are at the top level, as in a page summary: `verdict`,
         {
           "format": "cbz",
           "file": "editions/ED_001_01/exports/the-night-ferry-001-ed01.cbz",
-          "built_at": "2026-11-29T23:07:09Z",
+          "built_at": "2026-11-29T23:45:43Z",
           "exists": true,
           "bytes": 37725,
           "draft": false,
@@ -3202,7 +3213,7 @@ the current render are at the top level, as in a page summary: `verdict`,
         {
           "format": "web",
           "file": "editions/ED_001_01/exports/the-night-ferry-001-ed01-web/index.html",
-          "built_at": "2026-11-29T23:07:09Z",
+          "built_at": "2026-11-29T23:45:43Z",
           "exists": true,
           "bytes": 4254,
           "draft": false,
@@ -3246,8 +3257,8 @@ can be read this way; anything else is 415 `not_text`.
     "data": { "title": "The Night Ferry", "issues": ["{…}"] },
     "parse_error": null,
     "findings": [],
-    "etag": "178-1a2298f838f",
-    "mtime": "2026-11-29T23:06:40.911Z",
+    "etag": "178-1a229b2cf41",
+    "mtime": "2026-11-29T23:45:14.049Z",
     "url": "/api/projects/the-night-ferry/raw/story/series-plan.yaml"
   }
 }
@@ -3289,13 +3300,13 @@ Answer:
     "data": { "title": "Crossing", "issues": ["{…}"] },
     "parse_error": null,
     "findings": [],
-    "etag": "171-1a2298f88bf",
-    "mtime": "2026-11-29T23:06:42.239Z",
+    "etag": "171-1a229b2d49a",
+    "mtime": "2026-11-29T23:45:15.418Z",
     "url": "/api/projects/the-night-ferry/raw/story/series-plan.yaml"
   },
   "findings": [],
   "continuity": [],
-  "commit": "2928455820175b8e484cf0816de5f55da864cfe9",
+  "commit": "e8cb7843dbd0041a509a16b33a58bf2f867967d2",
   "created": false
 }
 ```
@@ -3397,8 +3408,8 @@ plan editor says it in words.
     },
     "parse_error": null,
     "findings": [],
-    "etag": "ed1-1a2298fc0c9",
-    "mtime": "2026-11-29T23:06:56.585Z",
+    "etag": "ed1-1a229b3114e",
+    "mtime": "2026-11-29T23:45:30.958Z",
     "url": "/api/projects/the-night-ferry/raw/issues/ISS_001/pages/PG_001_001/page.yaml"
   },
   "findings": [],
@@ -3421,7 +3432,7 @@ plan editor says it in words.
     "limits": { "words_per_balloon": 25, "words_per_panel": 50, "per_panel": 4 }
   },
   "redraw": { "render": "PG_001_001_V01", "mode": "draw" },
-  "commit": "31eb597ed60401749fb46b6e8afa1beb0c4d69fd"
+  "commit": "2d827f1c67bcf7d51519a3a6d7fd316a6a0d8b44"
 }
 ```
 <!-- /example:page-plan-put -->
@@ -3445,7 +3456,7 @@ panel never changes here. The conversation does the same with the action
   "page": "PG_001_002",
   "mode": "per_panel",
   "reference_plan": { "file": "issues/ISS_001/pages/PG_001_002/reference-plan.yaml", "mode": "per_panel", "budget": 5 },
-  "commit": "85907c69df178bf74973e6d0b22e34250d87c5c1"
+  "commit": "cc4eece27c383bdc0a5a533e2d335b9a0d573537"
 }
 ```
 <!-- /example:page-mode -->
@@ -3501,14 +3512,14 @@ await fetch(`/api/projects/${id}/uploads?name=${encodeURIComponent(file.name)}`,
 ```json
 {
   "upload": {
-    "id": "up_202611292306422160a_81cb",
+    "id": "up_202611292345154020a_12a8",
     "name": "style-reference.png",
     "kind": "image",
     "bytes": 1345,
     "width": 200,
     "height": 300,
-    "at": "2026-11-29T23:06:42Z",
-    "url": "/api/projects/the-night-ferry/uploads/up_202611292306422160a_81cb"
+    "at": "2026-11-29T23:45:15Z",
+    "url": "/api/projects/the-night-ferry/uploads/up_202611292345154020a_12a8"
   }
 }
 ```
@@ -3523,14 +3534,14 @@ The staged uploads, newest first.
 {
   "uploads": [
     {
-      "id": "up_202611292306422160a_81cb",
+      "id": "up_202611292345154020a_12a8",
       "name": "style-reference.png",
       "kind": "image",
       "bytes": 1345,
       "width": 200,
       "height": 300,
-      "at": "2026-11-29T23:06:42Z",
-      "url": "/api/projects/the-night-ferry/uploads/up_202611292306422160a_81cb"
+      "at": "2026-11-29T23:45:15Z",
+      "url": "/api/projects/the-night-ferry/uploads/up_202611292345154020a_12a8"
     }
   ]
 }
@@ -3564,7 +3575,7 @@ Chat messages do not go through this route (see [Conversation](#conversation)).
 ```json
 {
   "job": {
-    "id": "job_202611292306449400h_b88c",
+    "id": "job_202611292345182870h_5b24",
     "project": "the-night-ferry",
     "op": "style.look",
     "title": "Draw a look page",
@@ -3572,7 +3583,7 @@ Chat messages do not go through this route (see [Conversation](#conversation)).
     "title_params": {},
     "params": {},
     "status": "queued",
-    "created_at": "2026-11-29T23:06:44Z",
+    "created_at": "2026-11-29T23:45:18Z",
     "started_at": null,
     "ended_at": null,
     "current_step": null,
@@ -3675,7 +3686,7 @@ are not approved:
 ```json
 {
   "job": {
-    "id": "job_2026112923065062112_4ac0",
+    "id": "job_2026112923452487412_1025",
     "project": "the-night-ferry",
     "op": "pages.generate",
     "title": "Draw pages",
@@ -3683,9 +3694,9 @@ are not approved:
     "title_params": {},
     "params": { "pages": ["PG_001_001", "... 2 more"], "approve_plans": false, "regenerate": false },
     "status": "done",
-    "created_at": "2026-11-29T23:06:50Z",
-    "started_at": "2026-11-29T23:06:50Z",
-    "ended_at": "2026-11-29T23:06:56Z",
+    "created_at": "2026-11-29T23:45:24Z",
+    "started_at": "2026-11-29T23:45:24Z",
+    "ended_at": "2026-11-29T23:45:30Z",
     "current_step": null,
     "steps": [
       {
@@ -3694,10 +3705,10 @@ are not approved:
         "label_code": "step.page.prepare",
         "label_params": { "n": 1 },
         "status": "done",
-        "started_at": "2026-11-29T23:06:50Z",
-        "ended_at": "2026-11-29T23:06:51Z",
+        "started_at": "2026-11-29T23:45:24Z",
+        "ended_at": "2026-11-29T23:45:25Z",
         "tool": null,
-        "commit": "d0822e552289743e468476975d09274c43646372",
+        "commit": "3da140835d6423ef5b2658ee968c3d942cf8e531",
         "files": 3,
         "note": "2 reference images",
         "note_code": "note.references",
@@ -3714,10 +3725,10 @@ are not approved:
         "label_code": "step.page.draw",
         "label_params": { "n": 1 },
         "status": "done",
-        "started_at": "2026-11-29T23:06:51Z",
-        "ended_at": "2026-11-29T23:06:51Z",
+        "started_at": "2026-11-29T23:45:25Z",
+        "ended_at": "2026-11-29T23:45:26Z",
         "tool": "codex",
-        "commit": "25f08253309663d37e9c6f893a80530dc6176a5e",
+        "commit": "a9ee471380bb1e6ec47bfabb63236aed504435b5",
         "files": 4,
         "note": "PG_001_001_V01",
         "changed": [
@@ -3733,10 +3744,10 @@ are not approved:
         "label_code": "step.page.review",
         "label_params": { "n": 1 },
         "status": "done",
-        "started_at": "2026-11-29T23:06:51Z",
-        "ended_at": "2026-11-29T23:06:52Z",
+        "started_at": "2026-11-29T23:45:26Z",
+        "ended_at": "2026-11-29T23:45:26Z",
         "tool": "claude",
-        "commit": "bcb8edf37a95fb1a1d7ba4e65bf1219a9c6dfdc8",
+        "commit": "39c6544895edfb2936909d2153e948c34f227527",
         "files": 2,
         "note": null,
         "changed": [
@@ -3750,10 +3761,10 @@ are not approved:
         "label_code": "step.page.prepare",
         "label_params": { "n": 2 },
         "status": "done",
-        "started_at": "2026-11-29T23:06:52Z",
-        "ended_at": "2026-11-29T23:06:52Z",
+        "started_at": "2026-11-29T23:45:26Z",
+        "ended_at": "2026-11-29T23:45:27Z",
         "tool": null,
-        "commit": "966ced570c9fceb4d3cfa300a787c931e54b98de",
+        "commit": "f5bcb12022cf91271bd53ebdbb3a7ac17fcf215f",
         "files": 3,
         "note": "3 reference images",
         "note_code": "note.references",
@@ -3794,10 +3805,10 @@ are not approved:
     "error": null,
     "tools": { "draw": "codex", "look": "claude" },
     "commits": [
-      "d0822e552289743e468476975d09274c43646372",
-      "25f08253309663d37e9c6f893a80530dc6176a5e",
-      "bcb8edf37a95fb1a1d7ba4e65bf1219a9c6dfdc8",
-      "966ced570c9fceb4d3cfa300a787c931e54b98de",
+      "3da140835d6423ef5b2658ee968c3d942cf8e531",
+      "a9ee471380bb1e6ec47bfabb63236aed504435b5",
+      "39c6544895edfb2936909d2153e948c34f227527",
+      "f5bcb12022cf91271bd53ebdbb3a7ac17fcf215f",
       "... 7 more"
     ],
     "position": null,
@@ -3846,7 +3857,7 @@ queued, running and waiting jobs). `running` is the job that runs now, or
 {
   "jobs": [
     {
-      "id": "job_2026112923065062112_4ac0",
+      "id": "job_2026112923452487412_1025",
       "project": "the-night-ferry",
       "op": "pages.generate",
       "title": "Draw pages",
@@ -3854,9 +3865,9 @@ queued, running and waiting jobs). `running` is the job that runs now, or
       "title_params": {},
       "params": { "pages": ["PG_001_001", "... 2 more"], "approve_plans": false, "regenerate": false },
       "status": "done",
-      "created_at": "2026-11-29T23:06:50Z",
-      "started_at": "2026-11-29T23:06:50Z",
-      "ended_at": "2026-11-29T23:06:56Z",
+      "created_at": "2026-11-29T23:45:24Z",
+      "started_at": "2026-11-29T23:45:24Z",
+      "ended_at": "2026-11-29T23:45:30Z",
       "current_step": null,
       "steps": [
         {
@@ -3865,10 +3876,10 @@ queued, running and waiting jobs). `running` is the job that runs now, or
           "label_code": "step.page.prepare",
           "label_params": { "n": 1 },
           "status": "done",
-          "started_at": "2026-11-29T23:06:50Z",
-          "ended_at": "2026-11-29T23:06:51Z",
+          "started_at": "2026-11-29T23:45:24Z",
+          "ended_at": "2026-11-29T23:45:25Z",
           "tool": null,
-          "commit": "d0822e552289743e468476975d09274c43646372",
+          "commit": "3da140835d6423ef5b2658ee968c3d942cf8e531",
           "files": 3,
           "note": "2 reference images",
           "note_code": "note.references",
@@ -3904,7 +3915,7 @@ queued, running and waiting jobs). `running` is the job that runs now, or
       },
       "error": null,
       "tools": { "draw": "codex", "look": "claude" },
-      "commits": ["d0822e552289743e468476975d09274c43646372", "... 10 more"],
+      "commits": ["3da140835d6423ef5b2658ee968c3d942cf8e531", "... 10 more"],
       "position": null,
       "cost_usd": null,
       "read_only": false,
@@ -3933,14 +3944,14 @@ last `n`. Live lines arrive as `log` events.
 <!-- example:job-log -->
 ```json
 {
-  "job": "job_2026112923065062112_4ac0",
+  "job": "job_2026112923452487412_1025",
   "lines": [
-    "2026-11-29T23:06:55Z PG_001_003:review Page 3: check",
-    "2026-11-29T23:06:55Z PG_001_003:review Claude Code started (sonnet)",
-    "2026-11-29T23:06:55Z PG_001_003:review reading commands for review",
-    "2026-11-29T23:06:55Z PG_001_003:review Claude Code finished in 1 s: The image matches the plan.",
-    "2026-11-29T23:06:55Z PG_001_003:review review of PG_001_003_V01: fixed, 1 open finding(s), 0 blocking",
-    "2026-11-29T23:06:56Z - Draw pages finished"
+    "2026-11-29T23:45:30Z PG_001_003:review Page 3: check",
+    "2026-11-29T23:45:30Z PG_001_003:review Claude Code started (sonnet)",
+    "2026-11-29T23:45:30Z PG_001_003:review reading commands for review",
+    "2026-11-29T23:45:30Z PG_001_003:review Claude Code finished in 1 s: The image matches the plan.",
+    "2026-11-29T23:45:30Z PG_001_003:review review of PG_001_003_V01: fixed, 1 open finding(s), 0 blocking",
+    "2026-11-29T23:45:30Z - Draw pages finished"
   ]
 }
 ```
@@ -3957,7 +3968,7 @@ after; files written before the cancel stay and are committed. 409
 ```json
 {
   "job": {
-    "id": "job_202611292307028171v_7424",
+    "id": "job_202611292345368841v_deb9",
     "project": "the-night-ferry",
     "op": "story.update",
     "title": "Update the story",
@@ -3965,9 +3976,9 @@ after; files written before the cancel stay and are committed. 409
     "title_params": {},
     "params": { "instruction": "SLOW change that will be cancelled.", "source_upload": null },
     "status": "cancelled",
-    "created_at": "2026-11-29T23:07:02Z",
-    "started_at": "2026-11-29T23:07:02Z",
-    "ended_at": "2026-11-29T23:07:02Z",
+    "created_at": "2026-11-29T23:45:36Z",
+    "started_at": "2026-11-29T23:45:36Z",
+    "ended_at": "2026-11-29T23:45:36Z",
     "current_step": null,
     "steps": [
       {
@@ -3976,8 +3987,8 @@ after; files written before the cancel stay and are committed. 409
         "label_code": "step.story.update.update",
         "label_params": {},
         "status": "cancelled",
-        "started_at": "2026-11-29T23:07:02Z",
-        "ended_at": "2026-11-29T23:07:02Z",
+        "started_at": "2026-11-29T23:45:36Z",
+        "ended_at": "2026-11-29T23:45:36Z",
         "tool": "claude",
         "commit": null,
         "files": 0,
@@ -4047,10 +4058,10 @@ quota". When the job came from a card, the conversation gets an
 ```json
 {
   "job": {
-    "id": "job_202611292307452825x_63fe",
+    "id": "job_202611292346164895x_8c9f",
     "op": "pages.generate",
     "status": "paused",
-    "paused": { "reason": "tool_quota", "tool": "codex", "resets": "6:40 PM", "by": null, "at": "2026-11-29T23:07:47Z" },
+    "paused": { "reason": "tool_quota", "tool": "codex", "resets": "6:40 PM", "by": null, "at": "2026-11-29T23:46:18Z" },
     "error": {
       "code": "tool_quota",
       "message": "Codex ran out of its usage quota and says the limit resets: 6:40 PM. Nothing is wrong with the work: it waits where it stopped and goes on when you re…",
@@ -4093,8 +4104,8 @@ again.
 <!-- example:job-resume -->
 ```json
 {
-  "job": { "id": "job_202611292307452825x_63fe", "status": "queued", "paused": null },
-  "resumed": [{ "id": "job_202611292307452825x_63fe", "op": "pages.generate", "status": "queued" }]
+  "job": { "id": "job_202611292346164895x_8c9f", "status": "queued", "paused": null },
+  "resumed": [{ "id": "job_202611292346164895x_8c9f", "op": "pages.generate", "status": "queued" }]
 }
 ```
 <!-- /example:job-resume -->
@@ -4113,7 +4124,7 @@ A job waiting for a decision:
 ```json
 {
   "job": {
-    "id": "job_202611292307022521t_090a",
+    "id": "job_202611292345362741t_b94b",
     "project": "the-night-ferry",
     "op": "story.update",
     "title": "Update the story",
@@ -4121,8 +4132,8 @@ A job waiting for a decision:
     "title_params": {},
     "params": { "instruction": "DECIDE whether the patrol knows the boy by name.", "source_upload": null },
     "status": "needs_decision",
-    "created_at": "2026-11-29T23:07:02Z",
-    "started_at": "2026-11-29T23:07:02Z",
+    "created_at": "2026-11-29T23:45:36Z",
+    "started_at": "2026-11-29T23:45:36Z",
     "ended_at": null,
     "current_step": null,
     "steps": [
@@ -4132,8 +4143,8 @@ A job waiting for a decision:
         "label_code": "step.story.update.update",
         "label_params": {},
         "status": "waiting",
-        "started_at": "2026-11-29T23:07:02Z",
-        "ended_at": "2026-11-29T23:07:02Z",
+        "started_at": "2026-11-29T23:45:36Z",
+        "ended_at": "2026-11-29T23:45:36Z",
         "tool": "claude",
         "commit": null,
         "files": 0,
@@ -4185,7 +4196,7 @@ The answer to `POST .../answer`:
 ```json
 {
   "job": {
-    "id": "job_202611292307022521t_090a",
+    "id": "job_202611292345362741t_b94b",
     "project": "the-night-ferry",
     "op": "story.update",
     "title": "Update the story",
@@ -4193,8 +4204,8 @@ The answer to `POST .../answer`:
     "title_params": {},
     "params": { "instruction": "DECIDE whether the patrol knows the boy by name.", "source_upload": null },
     "status": "queued",
-    "created_at": "2026-11-29T23:07:02Z",
-    "started_at": "2026-11-29T23:07:02Z",
+    "created_at": "2026-11-29T23:45:36Z",
+    "started_at": "2026-11-29T23:45:36Z",
     "ended_at": null,
     "current_step": null,
     "steps": [
@@ -4204,8 +4215,8 @@ The answer to `POST .../answer`:
         "label_code": "step.story.update.update",
         "label_params": {},
         "status": "pending",
-        "started_at": "2026-11-29T23:07:02Z",
-        "ended_at": "2026-11-29T23:07:02Z",
+        "started_at": "2026-11-29T23:45:36Z",
+        "ended_at": "2026-11-29T23:45:36Z",
         "tool": "claude",
         "commit": null,
         "files": 0,
@@ -4273,7 +4284,7 @@ the time of the event. Codes and params come with it as in any response.
 
 <!-- example:event-hello -->
 ```json
-{ "project": "the-night-ferry", "at": "2026-11-29T23:06:41Z", "jobs": [] }
+{ "project": "the-night-ferry", "at": "2026-11-29T23:45:14Z", "jobs": [] }
 ```
 <!-- /example:event-hello -->
 
@@ -4281,7 +4292,7 @@ the time of the event. Codes and params come with it as in any response.
 ```json
 {
   "job": {
-    "id": "job_2026112923065062112_4ac0",
+    "id": "job_2026112923452487412_1025",
     "project": "the-night-ferry",
     "op": "pages.generate",
     "title": "Draw pages",
@@ -4289,8 +4300,8 @@ the time of the event. Codes and params come with it as in any response.
     "title_params": {},
     "params": { "pages": ["PG_001_001", "PG_001_002", "PG_001_003"], "approve_plans": false, "regenerate": false },
     "status": "running",
-    "created_at": "2026-11-29T23:06:50Z",
-    "started_at": "2026-11-29T23:06:50Z",
+    "created_at": "2026-11-29T23:45:24Z",
+    "started_at": "2026-11-29T23:45:24Z",
     "ended_at": null,
     "current_step": "PG_001_001:prepare",
     "steps": [
@@ -4300,7 +4311,7 @@ the time of the event. Codes and params come with it as in any response.
         "label_code": "step.page.prepare",
         "label_params": { "n": 1 },
         "status": "running",
-        "started_at": "2026-11-29T23:06:50Z",
+        "started_at": "2026-11-29T23:45:24Z",
         "ended_at": null,
         "tool": null,
         "commit": null,
@@ -4359,9 +4370,9 @@ the time of the event. Codes and params come with it as in any response.
 <!-- example:event-log -->
 ```json
 {
-  "job": "job_202611292306439300e_2868",
+  "job": "job_202611292345171240e_e187",
   "step": "bible",
-  "at": "2026-11-29T23:06:44Z",
+  "at": "2026-11-29T23:45:17Z",
   "line": "writing style/style-block.txt"
 }
 ```
@@ -4371,14 +4382,14 @@ the time of the event. Codes and params come with it as in any response.
 ```json
 {
   "entry": {
-    "id": "act_2026112923065156814_cdc5",
-    "at": "2026-11-29T23:06:51Z",
+    "id": "act_2026112923452612414_1605",
+    "at": "2026-11-29T23:45:26Z",
     "kind": "step",
     "title": "Draw pages: Page 1: draw",
     "title_code": "activity.step",
     "title_params": { "title": "Draw pages", "label": "Page 1: draw" },
     "actor": "codex",
-    "job": "job_2026112923065062112_4ac0",
+    "job": "job_2026112923452487412_1025",
     "op": "pages.generate",
     "step": "PG_001_001:draw",
     "files": [
@@ -4387,7 +4398,7 @@ the time of the event. Codes and params come with it as in any response.
       "... 2 more"
     ],
     "images": ["issues/ISS_001/pages/PG_001_001/renders/PG_001_001_V01.png"],
-    "commit": "25f08253309663d37e9c6f893a80530dc6176a5e"
+    "commit": "a9ee471380bb1e6ec47bfabb63236aed504435b5"
   }
 }
 ```
@@ -4401,8 +4412,8 @@ the time of the event. Codes and params come with it as in any response.
     "issues/ISS_001/pages/PG_001_001/prompts/codex-cli.yaml",
     "... 1 more"
   ],
-  "job": "job_2026112923065062112_4ac0",
-  "commit": "d0822e552289743e468476975d09274c43646372"
+  "job": "job_2026112923452487412_1025",
+  "commit": "3da140835d6423ef5b2658ee968c3d942cf8e531"
 }
 ```
 <!-- /example:event-files -->
@@ -4410,21 +4421,21 @@ the time of the event. Codes and params come with it as in any response.
 <!-- example:event-chat -->
 ```json
 {
-  "conversation": "conv_202611292307136472o_7dea",
+  "conversation": "conv_202611292345473712o_2c92",
   "key": "page:PG_001_003",
   "message": {
-    "id": "msg_202611292307142652s_e986",
-    "at": "2026-11-29T23:07:14Z",
-    "conversation": "conv_202611292307136472o_7dea",
+    "id": "msg_202611292345479672s_1e61",
+    "at": "2026-11-29T23:45:47Z",
+    "conversation": "conv_202611292345473712o_2c92",
     "role": "assistant",
     "text": "This is the fake assistant. You wrote: \"EDIT bring the last panel closer\". With a real tool installed, the answer comes from Claude Code or Codex. I a…",
-    "job": "job_202611292307136572q_2d20",
+    "job": "job_202611292345473832q_6bda",
     "tool": "claude",
-    "reply_to": "msg_202611292307136522p_0c2d",
+    "reply_to": "msg_202611292345473782p_fc5e",
     "screen": { "key": "page:PG_001_003", "label": "Page 3", "route": "/p/the-night-ferry/pages/PG_001_003" },
     "key": "page:PG_001_003",
     "files": ["issues/ISS_001/pages/PG_001_003/page.yaml"],
-    "commit": "1f1f59a0d26cdc5589875c782cf9170d9a23679b",
+    "commit": "bdebe743ecc221c7e7bafe7f7b5b48a31711bcd3",
     "decisions": [],
     "links": [],
     "proposal": null,
@@ -4440,7 +4451,7 @@ the time of the event. Codes and params come with it as in any response.
 
 <!-- example:event-heartbeat -->
 ```json
-{ "at": "2026-11-29T23:06:41.276Z" }
+{ "at": "2026-11-29T23:45:14.417Z" }
 ```
 <!-- /example:event-heartbeat -->
 
@@ -4618,16 +4629,16 @@ of the conversation with the step the project is at when it is on.
 ```json
 {
   "conversation": {
-    "id": "conv_202611292307136472o_7dea",
-    "started_at": "2026-11-29T23:07:13Z",
+    "id": "conv_202611292345473712o_2c92",
+    "started_at": "2026-11-29T23:45:47Z",
     "current": true,
     "session": { "tool": "codex" },
     "folded": [],
     "messages": [
       {
-        "id": "msg_202611292307136522p_0c2d",
-        "at": "2026-11-29T23:07:13Z",
-        "conversation": "conv_202611292307136472o_7dea",
+        "id": "msg_202611292345473782p_fc5e",
+        "at": "2026-11-29T23:45:47Z",
+        "conversation": "conv_202611292345473712o_2c92",
         "role": "user",
         "text": "EDIT bring the last panel closer",
         "job": null,
@@ -4635,18 +4646,18 @@ of the conversation with the step the project is at when it is on.
         "key": "page:PG_001_003"
       },
       {
-        "id": "msg_202611292307142652s_e986",
-        "at": "2026-11-29T23:07:14Z",
-        "conversation": "conv_202611292307136472o_7dea",
+        "id": "msg_202611292345479672s_1e61",
+        "at": "2026-11-29T23:45:47Z",
+        "conversation": "conv_202611292345473712o_2c92",
         "role": "assistant",
         "text": "This is the fake assistant. You wrote: \"EDIT bring the last panel closer\". With a real tool installed, the answer comes from Claude Code or Codex. I also added …",
-        "job": "job_202611292307136572q_2d20",
+        "job": "job_202611292345473832q_6bda",
         "tool": "claude",
-        "reply_to": "msg_202611292307136522p_0c2d",
+        "reply_to": "msg_202611292345473782p_fc5e",
         "screen": { "key": "page:PG_001_003", "label": "Page 3", "route": "/p/the-night-ferry/pages/PG_001_003" },
         "key": "page:PG_001_003",
         "files": ["issues/ISS_001/pages/PG_001_003/page.yaml"],
-        "commit": "1f1f59a0d26cdc5589875c782cf9170d9a23679b",
+        "commit": "bdebe743ecc221c7e7bafe7f7b5b48a31711bcd3",
         "decisions": [],
         "links": [],
         "proposal": null,
@@ -4657,14 +4668,14 @@ of the conversation with the step the project is at when it is on.
         "read_only": false
       },
       {
-        "id": "msg_202611292307144482x_f23b",
-        "at": "2026-11-29T23:07:14Z",
-        "conversation": "conv_202611292307136472o_7dea",
+        "id": "msg_202611292345482562x_35f0",
+        "at": "2026-11-29T23:45:48Z",
+        "conversation": "conv_202611292345473712o_2c92",
         "role": "assistant",
         "text": "This is the fake assistant. You wrote: \"LINK PROPOSE Where do I add the boy? He is twelve.\". With a real tool installed, the answer comes from Claude Code or Co…",
-        "job": "job_202611292307142792v_adbd",
+        "job": "job_202611292345479872v_070f",
         "tool": "claude",
-        "reply_to": "msg_202611292307142772u_5387",
+        "reply_to": "msg_202611292345479842u_7274",
         "screen": { "key": "style", "label": "Style", "route": "/p/the-night-ferry/style" },
         "key": "style",
         "files": [],
@@ -4680,7 +4691,7 @@ of the conversation with the step the project is at when it is on.
             "screen_label_params": {}
           }
         ],
-        "proposal": { "id": "prop_202611292307144432w_6c60", "parts": 2 },
+        "proposal": { "id": "prop_202611292345481352w_8c1d", "parts": 2 },
         "reverted": [],
         "story_proposal": null,
         "actions": [],
@@ -4688,14 +4699,14 @@ of the conversation with the step the project is at when it is on.
         "read_only": false
       },
       {
-        "id": "msg_2026112923071449231_e8f8",
-        "at": "2026-11-29T23:07:14Z",
-        "conversation": "conv_202611292307136472o_7dea",
+        "id": "msg_2026112923454829931_4046",
+        "at": "2026-11-29T23:45:48Z",
+        "conversation": "conv_202611292345473712o_2c92",
         "role": "event",
         "text": "Codex answers from here on instead of Claude Code. It started a new session and was given a summary of the conversation so far.",
         "text_code": "conversation.tool_changed",
         "text_params": { "from": "Claude Code", "to": "Codex" },
-        "job": "job_2026112923071447430_1f9a",
+        "job": "job_2026112923454828230_aa95",
         "event": "tool_changed",
         "tool": "codex",
         "from_tool": "claude"
@@ -4706,11 +4717,11 @@ of the conversation with the step the project is at when it is on.
   },
   "conversations": [
     {
-      "id": "conv_202611292307136472o_7dea",
-      "started_at": "2026-11-29T23:07:13Z",
+      "id": "conv_202611292345473712o_2c92",
+      "started_at": "2026-11-29T23:45:47Z",
       "current": true,
       "messages": 6,
-      "last_at": "2026-11-29T23:07:14Z",
+      "last_at": "2026-11-29T23:45:48Z",
       "folded": [],
       "guide": false
     }
@@ -4743,11 +4754,11 @@ an attachment that is not an upload of the project.
 <!-- example:conversation-post -->
 ```json
 {
-  "conversation": "conv_202611292307136472o_7dea",
+  "conversation": "conv_202611292345473712o_2c92",
   "message": {
-    "id": "msg_202611292307136522p_0c2d",
-    "at": "2026-11-29T23:07:13Z",
-    "conversation": "conv_202611292307136472o_7dea",
+    "id": "msg_202611292345473782p_fc5e",
+    "at": "2026-11-29T23:45:47Z",
+    "conversation": "conv_202611292345473712o_2c92",
     "role": "user",
     "text": "EDIT bring the last panel closer",
     "job": null,
@@ -4755,7 +4766,7 @@ an attachment that is not an upload of the project.
     "key": "page:PG_001_003"
   },
   "job": {
-    "id": "job_202611292307136572q_2d20",
+    "id": "job_202611292345473832q_6bda",
     "project": "the-night-ferry",
     "op": "chat.turn",
     "title": "Chat",
@@ -4764,13 +4775,13 @@ an attachment that is not an upload of the project.
     "params": {
       "key": "page:PG_001_003",
       "screen": { "key": "page:PG_001_003", "label": "Page 3", "route": "/p/the-night-ferry/pages/PG_001_003" },
-      "conversation": "conv_202611292307136472o_7dea",
+      "conversation": "conv_202611292345473712o_2c92",
       "text": "EDIT bring the last panel closer",
-      "message": "msg_202611292307136522p_0c2d",
+      "message": "msg_202611292345473782p_fc5e",
       "attachments": []
     },
     "status": "queued",
-    "created_at": "2026-11-29T23:07:13Z",
+    "created_at": "2026-11-29T23:45:47Z",
     "started_at": null,
     "ended_at": null,
     "current_step": null,
@@ -4802,8 +4813,8 @@ ignored; send `{}`. Answers 201 with the new conversation and the list.
 ```json
 {
   "conversation": {
-    "id": "conv_2026112923071484539_7dd5",
-    "started_at": "2026-11-29T23:07:14Z",
+    "id": "conv_2026112923454862639_f0d9",
+    "started_at": "2026-11-29T23:45:48Z",
     "current": true,
     "session": null,
     "folded": [],
@@ -4813,8 +4824,8 @@ ignored; send `{}`. Answers 201 with the new conversation and the list.
   },
   "conversations": [
     {
-      "id": "conv_2026112923071484539_7dd5",
-      "started_at": "2026-11-29T23:07:14Z",
+      "id": "conv_2026112923454862639_f0d9",
+      "started_at": "2026-11-29T23:45:48Z",
       "current": true,
       "messages": 0,
       "last_at": null,
@@ -4822,11 +4833,11 @@ ignored; send `{}`. Answers 201 with the new conversation and the list.
       "guide": false
     },
     {
-      "id": "conv_202611292307136472o_7dea",
-      "started_at": "2026-11-29T23:07:13Z",
+      "id": "conv_202611292345473712o_2c92",
+      "started_at": "2026-11-29T23:45:47Z",
       "current": false,
       "messages": 8,
-      "last_at": "2026-11-29T23:07:14Z",
+      "last_at": "2026-11-29T23:45:48Z",
       "folded": [],
       "guide": false
     }
@@ -4846,16 +4857,16 @@ Answers `{ conversation, on, message }`.
 ```json
 {
   "conversation": {
-    "id": "conv_2026112923073865052_6ccc",
-    "started_at": "2026-11-29T23:07:38Z",
+    "id": "conv_2026112923460953452_025e",
+    "started_at": "2026-11-29T23:46:09Z",
     "current": true,
     "session": null,
     "folded": [],
     "messages": [
       {
-        "id": "msg_2026112923073875753_774a",
-        "at": "2026-11-29T23:07:38Z",
-        "conversation": "conv_2026112923073865052_6ccc",
+        "id": "msg_2026112923460964653_c888",
+        "at": "2026-11-29T23:46:09Z",
+        "conversation": "conv_2026112923460953452_025e",
         "role": "assistant",
         "text": "Pick a style from the samples below, or describe the one you want in words.",
         "text_code": "guide.style.decide",
@@ -5014,9 +5025,9 @@ Answers `{ conversation, on, message }`.
   },
   "on": true,
   "message": {
-    "id": "msg_2026112923073887054_d56a",
-    "at": "2026-11-29T23:07:38Z",
-    "conversation": "conv_2026112923073865052_6ccc",
+    "id": "msg_2026112923460976654_77e3",
+    "at": "2026-11-29T23:46:09Z",
+    "conversation": "conv_2026112923460953452_025e",
     "role": "assistant",
     "text": "Pick a style from the samples below, or describe the one you want in words.",
     "text_code": "guide.style.decide",
@@ -5126,9 +5137,9 @@ choice with no action (publish without a cover) moves the guide on. Answers
 ```json
 {
   "message": {
-    "id": "msg_2026112923073907955_10dc",
-    "at": "2026-11-29T23:07:39Z",
-    "conversation": "conv_2026112923073865052_6ccc",
+    "id": "msg_2026112923460999155_7336",
+    "at": "2026-11-29T23:46:09Z",
+    "conversation": "conv_2026112923460953452_025e",
     "role": "user",
     "text": "Ligne claire",
     "job": null,
@@ -5143,9 +5154,9 @@ choice with no action (publish without a cover) moves the guide on. Answers
     "guide_choice": { "step": "style.choose", "choice": "preset-ligne-claire" }
   },
   "reply": {
-    "id": "msg_2026112923073907956_b2e8",
-    "at": "2026-11-29T23:07:39Z",
-    "conversation": "conv_2026112923073865052_6ccc",
+    "id": "msg_2026112923460999256_e8ef",
+    "at": "2026-11-29T23:46:10Z",
+    "conversation": "conv_2026112923460953452_025e",
     "role": "assistant",
     "text": "Define the style: starting now. It usually takes about 3 min. Then I will offer to draw a look page.",
     "text_code": "guide.started.time",
@@ -5154,11 +5165,11 @@ choice with no action (publish without a cover) moves the guide on. Answers
     "tool": null,
     "key": "style",
     "screen": null,
-    "actions": ["card_2026112923073911457_4c88"],
+    "actions": ["card_2026112923461003357_3c5a"],
     "dropped": [],
     "guide": {
       "key": "started",
-      "sig": "chosen:msg_2026112923073907956_b2e8",
+      "sig": "chosen:msg_2026112923460999256_e8ef",
       "lines": ["Define the style: starting now. It usually takes about 3 min. Then I will offer to draw a look page."],
       "choices": [],
       "images": []
@@ -5166,7 +5177,7 @@ choice with no action (publish without a cover) moves the guide on. Answers
   },
   "cards": [
     {
-      "id": "card_2026112923073911457_4c88",
+      "id": "card_2026112923461003357_3c5a",
       "action": "style.define",
       "kind": "op",
       "params": { "preset": "ligne-claire" },
@@ -5194,21 +5205,21 @@ choice with no action (publish without a cover) moves the guide on. Answers
       "status": "started",
       "after": null,
       "waits_for": null,
-      "job": "job_2026112923073916159_b51d",
+      "job": "job_2026112923461009959_5e35",
       "result": null,
       "error": null,
       "run_by": "guide",
-      "conversation": "conv_2026112923073865052_6ccc",
-      "message": "msg_2026112923073907956_b2e8",
+      "conversation": "conv_2026112923460953452_025e",
+      "message": "msg_2026112923460999256_e8ef",
       "proposed_by_job": null,
-      "created_at": "2026-11-29T23:07:39Z",
-      "updated_at": "2026-11-29T23:07:39Z",
+      "created_at": "2026-11-29T23:46:10Z",
+      "updated_at": "2026-11-29T23:46:10Z",
       "guided": true,
-      "started_at": "2026-11-29T23:07:39Z"
+      "started_at": "2026-11-29T23:46:10Z"
     }
   ],
   "dropped": [],
-  "ran": [{ "card": "card_2026112923073911457_4c88", "status": "started", "job": "job_2026112923073916159_b51d" }]
+  "ran": [{ "card": "card_2026112923461003357_3c5a", "status": "started", "job": "job_2026112923461009959_5e35" }]
 }
 ```
 <!-- /example:guide-choose -->
@@ -5267,8 +5278,8 @@ what the person and the tools said, not the events.
 {
   "conversations": [
     {
-      "id": "conv_2026112923071484539_7dd5",
-      "started_at": "2026-11-29T23:07:14Z",
+      "id": "conv_2026112923454862639_f0d9",
+      "started_at": "2026-11-29T23:45:48Z",
       "current": true,
       "messages": 0,
       "last_at": null,
@@ -5276,11 +5287,11 @@ what the person and the tools said, not the events.
       "guide": false
     },
     {
-      "id": "conv_202611292307136472o_7dea",
-      "started_at": "2026-11-29T23:07:13Z",
+      "id": "conv_202611292345473712o_2c92",
+      "started_at": "2026-11-29T23:45:47Z",
       "current": false,
       "messages": 8,
-      "last_at": "2026-11-29T23:07:14Z",
+      "last_at": "2026-11-29T23:45:48Z",
       "folded": [],
       "guide": false
     }
@@ -5298,16 +5309,16 @@ One conversation, current or earlier, with the fields of
 ```json
 {
   "conversation": {
-    "id": "conv_202611292307136472o_7dea",
-    "started_at": "2026-11-29T23:07:13Z",
+    "id": "conv_202611292345473712o_2c92",
+    "started_at": "2026-11-29T23:45:47Z",
     "current": false,
     "session": { "tool": "claude" },
     "folded": [],
     "messages": [
       {
-        "id": "msg_202611292307136522p_0c2d",
-        "at": "2026-11-29T23:07:13Z",
-        "conversation": "conv_202611292307136472o_7dea",
+        "id": "msg_202611292345473782p_fc5e",
+        "at": "2026-11-29T23:45:47Z",
+        "conversation": "conv_202611292345473712o_2c92",
         "role": "user",
         "text": "EDIT bring the last panel closer",
         "job": null,
@@ -5315,18 +5326,18 @@ One conversation, current or earlier, with the fields of
         "key": "page:PG_001_003"
       },
       {
-        "id": "msg_202611292307142652s_e986",
-        "at": "2026-11-29T23:07:14Z",
-        "conversation": "conv_202611292307136472o_7dea",
+        "id": "msg_202611292345479672s_1e61",
+        "at": "2026-11-29T23:45:47Z",
+        "conversation": "conv_202611292345473712o_2c92",
         "role": "assistant",
         "text": "This is the fake assistant. You wrote: \"EDIT bring the last panel closer\". With a real tool installed, the answer comes …",
-        "job": "job_202611292307136572q_2d20",
+        "job": "job_202611292345473832q_6bda",
         "tool": "claude",
-        "reply_to": "msg_202611292307136522p_0c2d",
+        "reply_to": "msg_202611292345473782p_fc5e",
         "screen": { "key": "page:PG_001_003", "label": "Page 3", "route": "/p/the-night-ferry/pages/PG_001_003" },
         "key": "page:PG_001_003",
         "files": ["issues/ISS_001/pages/PG_001_003/page.yaml"],
-        "commit": "1f1f59a0d26cdc5589875c782cf9170d9a23679b",
+        "commit": "bdebe743ecc221c7e7bafe7f7b5b48a31711bcd3",
         "decisions": [],
         "links": [],
         "proposal": null,
@@ -5482,8 +5493,8 @@ Deprecated. The screens that have messages in the current conversation:
 ```json
 {
   "chats": [
-    { "key": "cover:ISS_001", "messages": 2, "last_at": "2026-11-29T23:07:14Z" },
-    { "key": "page:PG_001_003", "messages": 2, "last_at": "2026-11-29T23:07:14Z" },
+    { "key": "cover:ISS_001", "messages": 2, "last_at": "2026-11-29T23:45:48Z" },
+    { "key": "page:PG_001_003", "messages": 2, "last_at": "2026-11-29T23:45:47Z" },
     "... 1 more"
   ]
 }
@@ -5506,12 +5517,12 @@ with the `files` the AI gets for that screen, the `conversation` id and
     "issues/ISS_001/pages/PG_001_003/reviews/PG_001_003_V01.review.yaml",
     "... 1 more"
   ],
-  "conversation": "conv_202611292307136472o_7dea",
+  "conversation": "conv_202611292345473712o_2c92",
   "messages": [
     {
-      "id": "msg_202611292307136522p_0c2d",
-      "at": "2026-11-29T23:07:13Z",
-      "conversation": "conv_202611292307136472o_7dea",
+      "id": "msg_202611292345473782p_fc5e",
+      "at": "2026-11-29T23:45:47Z",
+      "conversation": "conv_202611292345473712o_2c92",
       "role": "user",
       "text": "EDIT bring the last panel closer",
       "job": null,
@@ -5519,18 +5530,18 @@ with the `files` the AI gets for that screen, the `conversation` id and
       "key": "page:PG_001_003"
     },
     {
-      "id": "msg_202611292307142652s_e986",
-      "at": "2026-11-29T23:07:14Z",
-      "conversation": "conv_202611292307136472o_7dea",
+      "id": "msg_202611292345479672s_1e61",
+      "at": "2026-11-29T23:45:47Z",
+      "conversation": "conv_202611292345473712o_2c92",
       "role": "assistant",
       "text": "This is the fake assistant. You wrote: \"EDIT bring the last panel closer\". With a real tool installed, the answer comes from Claude Code or Codex. I a…",
-      "job": "job_202611292307136572q_2d20",
+      "job": "job_202611292345473832q_6bda",
       "tool": "claude",
-      "reply_to": "msg_202611292307136522p_0c2d",
+      "reply_to": "msg_202611292345473782p_fc5e",
       "screen": { "key": "page:PG_001_003", "label": "Page 3", "route": "/p/the-night-ferry/pages/PG_001_003" },
       "key": "page:PG_001_003",
       "files": ["issues/ISS_001/pages/PG_001_003/page.yaml"],
-      "commit": "1f1f59a0d26cdc5589875c782cf9170d9a23679b",
+      "commit": "bdebe743ecc221c7e7bafe7f7b5b48a31711bcd3",
       "decisions": [],
       "links": [],
       "proposal": null,
@@ -5556,9 +5567,9 @@ the stored message and the job.
 ```json
 {
   "message": {
-    "id": "msg_2026112923071467834_cea1",
-    "at": "2026-11-29T23:07:14Z",
-    "conversation": "conv_202611292307136472o_7dea",
+    "id": "msg_2026112923454846334_4f8c",
+    "at": "2026-11-29T23:45:48Z",
+    "conversation": "conv_202611292345473712o_2c92",
     "role": "user",
     "text": "Sent the old way.",
     "job": null,
@@ -5572,7 +5583,7 @@ the stored message and the job.
     "key": "style"
   },
   "job": {
-    "id": "job_2026112923071468035_04ab",
+    "id": "job_2026112923454846635_41e1",
     "project": "the-night-ferry",
     "op": "chat.turn",
     "title": "Chat",
@@ -5587,13 +5598,13 @@ the stored message and the job.
         "label_params": {},
         "route": "/p/the-night-ferry/style"
       },
-      "conversation": "conv_202611292307136472o_7dea",
+      "conversation": "conv_202611292345473712o_2c92",
       "text": "Sent the old way.",
-      "message": "msg_2026112923071467834_cea1",
+      "message": "msg_2026112923454846334_4f8c",
       "attachments": []
     },
     "status": "queued",
-    "created_at": "2026-11-29T23:07:14Z",
+    "created_at": "2026-11-29T23:45:48Z",
     "started_at": null,
     "ended_at": null,
     "current_step": null,
@@ -5690,7 +5701,7 @@ Every proposal, newest first, without its parts: `id`, `kind`, `status`,
 {
   "proposals": [
     {
-      "id": "prop_2026112923064177308_c56c",
+      "id": "prop_2026112923451491008_93f2",
       "kind": "suggest",
       "status": "open",
       "title": "Suggestion",
@@ -5698,14 +5709,14 @@ Every proposal, newest first, without its parts: `id`, `kind`, `status`,
       "title_params": {},
       "instruction": "Suggest an ending.",
       "summary": "This is the fake assistant. It proposes 3 kind(s) of story text for you to accept or reject.",
-      "created_at": "2026-11-29T23:06:41Z",
-      "updated_at": "2026-11-29T23:06:41Z",
-      "job": "job_2026112923064174907_5def",
+      "created_at": "2026-11-29T23:45:14Z",
+      "updated_at": "2026-11-29T23:45:14Z",
+      "job": "job_2026112923451488107_5a21",
       "tool": "claude",
       "counts": { "parts": 3, "pending": 3, "accepted": 0, "edited": 0, "rejected": 0 }
     },
     {
-      "id": "prop_2026112923064173806_c0a9",
+      "id": "prop_2026112923451486706_c406",
       "kind": "complete",
       "status": "discarded",
       "title": "What the story bible lacks",
@@ -5713,14 +5724,14 @@ Every proposal, newest first, without its parts: `id`, `kind`, `status`,
       "title_params": {},
       "instruction": null,
       "summary": "This is the fake assistant. It proposes 2 kind(s) of story text for you to accept or reject.",
-      "created_at": "2026-11-29T23:06:41Z",
-      "updated_at": "2026-11-29T23:06:41Z",
-      "job": "job_2026112923064170905_c90e",
+      "created_at": "2026-11-29T23:45:14Z",
+      "updated_at": "2026-11-29T23:45:14Z",
+      "job": "job_2026112923451483905_6597",
       "tool": "claude",
       "counts": { "parts": 2, "pending": 2, "accepted": 0, "edited": 0, "rejected": 0 }
     },
     {
-      "id": "prop_2026112923064128603_ea80",
+      "id": "prop_2026112923451436803_cc52",
       "kind": "draft",
       "status": "open",
       "title": "Draft of the story bible",
@@ -5728,9 +5739,9 @@ Every proposal, newest first, without its parts: `id`, `kind`, `status`,
       "title_params": {},
       "instruction": null,
       "summary": "This is the fake assistant. It proposes 6 kind(s) of story text for you to accept or reject.",
-      "created_at": "2026-11-29T23:06:41Z",
-      "updated_at": "2026-11-29T23:06:41Z",
-      "job": "job_2026112923064125702_2424",
+      "created_at": "2026-11-29T23:45:14Z",
+      "updated_at": "2026-11-29T23:45:14Z",
+      "job": "job_2026112923451433202_8176",
       "tool": "claude",
       "counts": { "parts": 9, "pending": 2, "accepted": 5, "edited": 1, "rejected": 1 }
     }
@@ -5747,16 +5758,16 @@ One proposal with its parts. 404 `proposal_not_found`.
 ```json
 {
   "proposal": {
-    "id": "prop_2026112923064128603_ea80",
+    "id": "prop_2026112923451436803_cc52",
     "kind": "draft",
     "title": "Draft of the story bible",
     "title_code": "proposal.title.draft",
     "title_params": {},
     "instruction": null,
     "status": "open",
-    "created_at": "2026-11-29T23:06:41Z",
-    "updated_at": "2026-11-29T23:06:41Z",
-    "job": "job_2026112923064125702_2424",
+    "created_at": "2026-11-29T23:45:14Z",
+    "updated_at": "2026-11-29T23:45:14Z",
+    "job": "job_2026112923451433202_8176",
     "tool": "claude",
     "summary": "This is the fake assistant. It proposes 6 kind(s) of story text for you to accept or reject.",
     "decisions": [],
@@ -5848,16 +5859,16 @@ written, such as a request that only rejects). Refusals: 400 `bad_params`
 ```json
 {
   "proposal": {
-    "id": "prop_2026112923064128603_ea80",
+    "id": "prop_2026112923451436803_cc52",
     "kind": "draft",
     "title": "Draft of the story bible",
     "title_code": "proposal.title.draft",
     "title_params": {},
     "instruction": null,
     "status": "open",
-    "created_at": "2026-11-29T23:06:41Z",
-    "updated_at": "2026-11-29T23:06:41Z",
-    "job": "job_2026112923064125702_2424",
+    "created_at": "2026-11-29T23:45:14Z",
+    "updated_at": "2026-11-29T23:45:14Z",
+    "job": "job_2026112923451433202_8176",
     "tool": "claude",
     "summary": "This is the fake assistant. It proposes 6 kind(s) of story text for you to accept or reject.",
     "decisions": [],
@@ -5869,7 +5880,7 @@ written, such as a request that only rejects). Refusals: 400 `bad_params`
         "type": "premise",
         "text": "A ferry pilot finds a stowaway the harbour patrol is hunting.",
         "status": "accepted",
-        "decided_at": "2026-11-29T23:06:41Z",
+        "decided_at": "2026-11-29T23:45:14Z",
         "final_text": "A ferry pilot finds a stowaway the harbour patrol is hunting.",
         "written": {}
       },
@@ -5878,20 +5889,20 @@ written, such as a request that only rejects). Refusals: 400 `bad_params`
         "type": "tone",
         "text": "Plain and direct.",
         "status": "edited",
-        "decided_at": "2026-11-29T23:06:41Z",
+        "decided_at": "2026-11-29T23:45:14Z",
         "final_text": "Quiet and tense, with dry humour.",
         "written": {}
       },
       "... 7 more"
     ],
-    "commits": ["f04c3ff2b89a6b32f3dc295e576aa6e833711d23"],
+    "commits": ["030e3a7e8e1e313e824ebc32b877f7707c193b65"],
     "counts": { "parts": 9, "pending": 2, "accepted": 5, "edited": 1, "rejected": 1 }
   },
   "accepted": 6,
   "rejected": 1,
   "comments_kept": true,
   "findings": [],
-  "commit": "f04c3ff2b89a6b32f3dc295e576aa6e833711d23"
+  "commit": "030e3a7e8e1e313e824ebc32b877f7707c193b65"
 }
 ```
 <!-- /example:proposal-decide -->
@@ -5907,16 +5918,16 @@ discarded.
 ```json
 {
   "proposal": {
-    "id": "prop_2026112923064173806_c0a9",
+    "id": "prop_2026112923451486706_c406",
     "kind": "complete",
     "title": "What the story bible lacks",
     "title_code": "proposal.title.complete",
     "title_params": {},
     "instruction": null,
     "status": "discarded",
-    "created_at": "2026-11-29T23:06:41Z",
-    "updated_at": "2026-11-29T23:06:41Z",
-    "job": "job_2026112923064170905_c90e",
+    "created_at": "2026-11-29T23:45:14Z",
+    "updated_at": "2026-11-29T23:45:14Z",
+    "job": "job_2026112923451483905_6597",
     "tool": "claude",
     "summary": "This is the fake assistant. It proposes 2 kind(s) of story text for you to accept or reject.",
     "decisions": [],
@@ -5935,7 +5946,7 @@ discarded.
       "... 1 more"
     ],
     "commits": [],
-    "discarded_at": "2026-11-29T23:06:41Z",
+    "discarded_at": "2026-11-29T23:45:14Z",
     "counts": { "parts": 2, "pending": 2, "accepted": 0, "edited": 0, "rejected": 0 }
   }
 }
@@ -5984,24 +5995,24 @@ for the next page.
 {
   "entries": [
     {
-      "id": "act_202611292307142592r_3d37",
-      "at": "2026-11-29T23:07:14Z",
+      "id": "act_202611292345479602r_8c66",
+      "at": "2026-11-29T23:45:47Z",
       "kind": "step",
       "title": "Chat: Answer the message",
       "title_code": "activity.step",
       "title_params": { "title": "Chat", "label": "Answer the message" },
       "actor": "claude",
-      "job": "job_202611292307136572q_2d20",
+      "job": "job_202611292345473832q_6bda",
       "op": "chat.turn",
       "step": "reply",
       "files": [{ "path": "issues/ISS_001/pages/PG_001_003/page.yaml", "change": "modified" }],
       "images": [],
-      "commit": "1f1f59a0d26cdc5589875c782cf9170d9a23679b",
+      "commit": "bdebe743ecc221c7e7bafe7f7b5b48a31711bcd3",
       "restorable": true
     },
     {
-      "id": "act_202611292307136402n_1c82",
-      "at": "2026-11-29T23:07:13Z",
+      "id": "act_202611292345473632n_2a3e",
+      "at": "2026-11-29T23:45:47Z",
       "kind": "entity",
       "title": "Merged CHAR_TEODORO_TWIN into CHAR_TEODORO",
       "title_code": "activity.entity_merged",
@@ -6016,7 +6027,7 @@ for the next page.
         "... 1 more"
       ],
       "images": [],
-      "commit": "4c8fe4a327e9bffa4ed44511ec18fee90e0c7a15",
+      "commit": "be1f8cf714d296a27695d2753a0638946e1752b7",
       "restorable": true
     },
     "... 1 more"
@@ -6044,14 +6055,14 @@ that changed no files, 404 for an unknown entry or commit.
 <!-- example:restore -->
 ```json
 {
-  "commit": "7ae7c963cd38a5545f7c9e47b29e8312abc12f29",
-  "restored": "fb435519802fd50e9c3064d1fb09082b1e39ee7e",
+  "commit": "0c472206a5a39fb9b9208f5283e61661ef9c6ab9",
+  "restored": "afb0592e0b6dd61907a864d42fe3739af6778a6b",
   "unchanged": false,
   "saved_first": null,
   "files": 17,
   "activity": {
-    "id": "act_202611292307158063a_4202",
-    "at": "2026-11-29T23:07:15Z",
+    "id": "act_202611292345495443a_251a",
+    "at": "2026-11-29T23:45:49Z",
     "kind": "restore",
     "title": "Went back to an earlier point: Approved the cover of ISS_001",
     "title_code": "activity.restore",
@@ -6066,8 +6077,8 @@ that changed no files, 404 for an unknown entry or commit.
       "... 15 more"
     ],
     "images": [],
-    "commit": "7ae7c963cd38a5545f7c9e47b29e8312abc12f29",
-    "restored_from": "fb435519802fd50e9c3064d1fb09082b1e39ee7e"
+    "commit": "0c472206a5a39fb9b9208f5283e61661ef9c6ab9",
+    "restored_from": "afb0592e0b6dd61907a864d42fe3739af6778a6b"
   }
 }
 ```
@@ -6106,8 +6117,8 @@ A saved text file:
 <!-- example:diff -->
 ```json
 {
-  "from": "bd9921435106911bd6449df108da7dfdf2a8daf9",
-  "to": "2928455820175b8e484cf0816de5f55da864cfe9",
+  "from": "f0e932275e699967d78869569b52aa0e16a01f41",
+  "to": "e8cb7843dbd0041a509a16b33a58bf2f867967d2",
   "files": [
     {
       "path": "story/series-plan.yaml",
@@ -6123,8 +6134,8 @@ A saved text file:
         "bytes": 369,
         "truncated": false
       },
-      "before_url": "/api/projects/the-night-ferry/at/bd9921435106911bd6449df108da7dfdf2a8daf9/raw/story/series-plan.yaml",
-      "after_url": "/api/projects/the-night-ferry/at/2928455820175b8e484cf0816de5f55da864cfe9/raw/story/series-plan.yaml"
+      "before_url": "/api/projects/the-night-ferry/at/f0e932275e699967d78869569b52aa0e16a01f41/raw/story/series-plan.yaml",
+      "after_url": "/api/projects/the-night-ferry/at/e8cb7843dbd0041a509a16b33a58bf2f867967d2/raw/story/series-plan.yaml"
     }
   ],
   "total": 1,
@@ -6138,8 +6149,8 @@ A step that drew a page:
 <!-- example:diff-image -->
 ```json
 {
-  "from": "b0a3ab50dd654bb173e5f426a77ec583a57e550b",
-  "to": "19cbbc7aa762c694306d7bc7b57545e50a424341",
+  "from": "f1edb75dbe2298d5cd7ff63f235dce67c204e4dd",
+  "to": "cff8c0b65e3bfa2f0c9de3b64e6f199f1585d449",
   "files": [
     {
       "path": "generations/PG_001_003/GEN_PG_001_003_01.request.json",
@@ -6152,7 +6163,7 @@ A step that drew a page:
         "truncated": false
       },
       "before_url": null,
-      "after_url": "/api/projects/the-night-ferry/at/19cbbc7aa762c694306d7bc7b57545e50a424341/raw/generations/…"
+      "after_url": "/api/projects/the-night-ferry/at/cff8c0b65e3bfa2f0c9de3b64e6f199f1585d449/raw/generations/…"
     },
     {
       "path": "generations/PG_001_003/GEN_PG_001_003_01.yaml",
@@ -6165,7 +6176,7 @@ A step that drew a page:
         "truncated": false
       },
       "before_url": null,
-      "after_url": "/api/projects/the-night-ferry/at/19cbbc7aa762c694306d7bc7b57545e50a424341/raw/generations/…"
+      "after_url": "/api/projects/the-night-ferry/at/cff8c0b65e3bfa2f0c9de3b64e6f199f1585d449/raw/generations/…"
     },
     {
       "path": "issues/ISS_001/pages/PG_001_003/page.yaml",
@@ -6181,8 +6192,8 @@ A step that drew a page:
         "bytes": 3713,
         "truncated": false
       },
-      "before_url": "/api/projects/the-night-ferry/at/b0a3ab50dd654bb173e5f426a77ec583a57e550b/raw/issues/ISS_0…",
-      "after_url": "/api/projects/the-night-ferry/at/19cbbc7aa762c694306d7bc7b57545e50a424341/raw/issues/ISS_0…"
+      "before_url": "/api/projects/the-night-ferry/at/f1edb75dbe2298d5cd7ff63f235dce67c204e4dd/raw/issues/ISS_0…",
+      "after_url": "/api/projects/the-night-ferry/at/cff8c0b65e3bfa2f0c9de3b64e6f199f1585d449/raw/issues/ISS_0…"
     },
     {
       "path": "issues/ISS_001/pages/PG_001_003/renders/PG_001_003_V01.png",
@@ -6191,7 +6202,7 @@ A step that drew a page:
       "before": null,
       "after": null,
       "before_url": null,
-      "after_url": "/api/projects/the-night-ferry/at/19cbbc7aa762c694306d7bc7b57545e50a424341/raw/issues/ISS_0…"
+      "after_url": "/api/projects/the-night-ferry/at/cff8c0b65e3bfa2f0c9de3b64e6f199f1585d449/raw/issues/ISS_0…"
     }
   ],
   "total": 4,
@@ -6260,14 +6271,14 @@ also freezes the style block (`style_frozen: true` in the answer).
   "warnings": [],
   "image": {
     "path": "references/style/LOOK_NOIR_INK_MASTER_V01.png",
-    "url": "/api/projects/the-night-ferry/raw/references/style/LOOK_NOIR_INK_MASTER_V01.png?v=665mx2g7z2l",
+    "url": "/api/projects/the-night-ferry/raw/references/style/LOOK_NOIR_INK_MASTER_V01.png?v=665mx2hlk7s",
     "width": 600,
     "height": 900,
     "bytes": 7997,
-    "mtime": "2026-11-29T23:06:45.453Z"
+    "mtime": "2026-11-29T23:45:19.000Z"
   },
   "style_frozen": true,
-  "commit": "963c8322c382db31ea2bf4893cd57d5bdd09c3b0"
+  "commit": "f0fe698b1edec34da0f5d40c56163cddcca4b7ae"
 }
 ```
 <!-- /example:approve-asset -->
@@ -6307,7 +6318,7 @@ findings become `accepted`, and their ids come back in `accepted_notes`.
   "overruled": false,
   "accepted_notes": [],
   "status": "approved",
-  "commit": "96f24327a6a52e17d315885df4cc19936a4d4383"
+  "commit": "72a042f8454a69f2f7ee82c7ee21460fbc35b502"
 }
 ```
 <!-- /example:approve-page -->
@@ -6372,7 +6383,7 @@ is read the same way.
   "overruled": true,
   "accepted_notes": [],
   "status": "approved",
-  "commit": "09f88033c6ed8e02b255a308bdbdc53a8d912e1c"
+  "commit": "9e1b4da6bd04ce33f8889ac5882ca010682bf751"
 }
 ```
 <!-- /example:approve-page-overrule -->
@@ -6445,11 +6456,11 @@ The review of that render afterwards, and the summary of the page in
   "renders": 3,
   "image": {
     "path": "issues/ISS_001/pages/PG_001_002/renders/PG_001_002_V03.png",
-    "url": "/api/projects/overlay-letters/raw/issues/ISS_001/pages/PG_001_002/renders/PG_001_002_V03.png?v=7gcmx2g8ugp",
+    "url": "/api/projects/overlay-letters/raw/issues/ISS_001/pages/PG_001_002/renders/PG_001_002_V03.png?v=7gcmx2hmewl",
     "width": 600,
     "height": 900,
     "bytes": 9660,
-    "mtime": "2026-11-29T23:07:26.137Z"
+    "mtime": "2026-11-29T23:45:58.773Z"
   },
   "verdict": "fixed",
   "outcome": "pass",
@@ -6487,7 +6498,7 @@ edition.
   "overruled": false,
   "accepted_notes": [],
   "status": "approved",
-  "commit": "fb435519802fd50e9c3064d1fb09082b1e39ee7e"
+  "commit": "afb0592e0b6dd61907a864d42fe3739af6778a6b"
 }
 ```
 <!-- /example:approve-cover -->
@@ -6537,11 +6548,11 @@ notes, and `undo`: `history`, or `none` for an upload. `label`,
       "label": "Mara",
       "image": {
         "path": "characters/CHAR_MARA/refs/CHAR_MARA_EXPR_V02.png",
-        "url": "/api/projects/the-night-ferry/raw/characters/CHAR_MARA/refs/CHAR_MARA_EXPR_V02.png?v=8bpmx2g8i5i",
+        "url": "/api/projects/the-night-ferry/raw/characters/CHAR_MARA/refs/CHAR_MARA_EXPR_V02.png?v=8bpmx2hm3kw",
         "width": 900,
         "height": 900,
         "bytes": 10789,
-        "mtime": "2026-11-29T23:07:10.182Z"
+        "mtime": "2026-11-29T23:45:44.096Z"
       },
       "status": "candidate",
       "entity": "CHAR_MARA",
@@ -6566,11 +6577,11 @@ notes, and `undo`: `history`, or `none` for an upload. `label`,
       "label": "Mara",
       "image": {
         "path": "characters/CHAR_MARA/refs/CHAR_MARA_TURN_MASTER_V01.png",
-        "url": "/api/projects/the-night-ferry/raw/characters/CHAR_MARA/refs/CHAR_MARA_TURN_MASTER_V01.png?v=8bpmx2g80o9",
+        "url": "/api/projects/the-night-ferry/raw/characters/CHAR_MARA/refs/CHAR_MARA_TURN_MASTER_V01.png?v=8bpmx2hlm62",
         "width": 900,
         "height": 900,
         "bytes": 10789,
-        "mtime": "2026-11-29T23:06:47.529Z"
+        "mtime": "2026-11-29T23:45:21.530Z"
       },
       "status": "approved",
       "entity": "CHAR_MARA",
@@ -6612,7 +6623,7 @@ can_undo }`.
     "generations/CHAR_MARA/GEN_CHAR_MARA_03.yaml"
   ],
   "check": { "ok": true, "new_errors": [], "errors": 0 },
-  "commit": "d9d2a8c149e7de8ea93149b2bb728313dc0a3dc5",
+  "commit": "7e1246c2864b1cfee92670787474bdeb6d9cc0fb",
   "can_undo": true
 }
 ```
@@ -6687,11 +6698,11 @@ draft editions a later edition replaced. Deleting them is one
       "label": "Mara",
       "image": {
         "path": "characters/CHAR_MARA/refs/CHAR_MARA_EXPR_V01.png",
-        "url": "/api/projects/the-night-ferry/raw/characters/CHAR_MARA/refs/CHAR_MARA_EXPR_V01.png?v=8bpmx2g81xr",
+        "url": "/api/projects/the-night-ferry/raw/characters/CHAR_MARA/refs/CHAR_MARA_EXPR_V01.png?v=8bpmx2hlnh7",
         "width": 900,
         "height": 900,
         "bytes": 10789,
-        "mtime": "2026-11-29T23:06:49.167Z"
+        "mtime": "2026-11-29T23:45:23.227Z"
       },
       "status": "candidate",
       "entity": "CHAR_MARA",
@@ -6739,7 +6750,7 @@ Refused with 409 `merge_refused` when pages were drawn from a sheet of
   "files": ["characters/CHAR_TEODORO/character.yaml"],
   "removed": ["characters/CHAR_TEODORO_TWIN"],
   "check": { "ok": true, "new_errors": [], "errors": 0 },
-  "commit": "4c8fe4a327e9bffa4ed44511ec18fee90e0c7a15"
+  "commit": "be1f8cf714d296a27695d2753a0638946e1752b7"
 }
 ```
 <!-- /example:entities-merge -->
@@ -6762,7 +6773,7 @@ instead), 404 `id_not_found` when `from` is used nowhere, 409
   "files": ["characters/CHAR_TEO/character.yaml", "characters/CHAR_TEO/wardrobe.yaml"],
   "moved": [["characters/CHAR_TEO", "characters/CHAR_TEODORO"]],
   "check": { "ok": true, "new_errors": [], "errors": 0 },
-  "commit": "5d5b28e0d712de30e8ce6b5c751f2e7671ddfa2b"
+  "commit": "d69b1842daec94bdd38d80aabd305a8df4be617c"
 }
 ```
 <!-- /example:entities-rename -->
@@ -6832,14 +6843,14 @@ and lists it in every draft edition that ships that render. Answers 201.
   "path": "issues/ISS_001/pages/PG_001_001/renders/PG_001_001_V01.lettered.png",
   "image": {
     "path": "issues/ISS_001/pages/PG_001_001/renders/PG_001_001_V01.lettered.png",
-    "url": "/api/projects/overlay-letters/raw/issues/ISS_001/pages/PG_001_001/renders/PG_001_001_V01.lettered.png?v=39hmx2g8wmj",
+    "url": "/api/projects/overlay-letters/raw/issues/ISS_001/pages/PG_001_001/renders/PG_001_001_V01.lettered.png?v=39hmx2hmgn4",
     "width": 400,
     "height": 600,
     "bytes": 4229,
-    "mtime": "2026-11-29T23:07:28.939Z"
+    "mtime": "2026-11-29T23:46:01.024Z"
   },
   "editions": [],
-  "commit": "047ebf62d537a92960e85aa1ea9cbcd96f28fa25"
+  "commit": "f53afcd5da77b70e52c11ba964701ebec9363d22"
 }
 ```
 <!-- /example:lettered-post -->
@@ -6888,7 +6899,7 @@ Steps: `source`, `story` (plan, read-only: the draft), `check`. Result:
     "decisions": [],
     "files": [],
     "tool": "claude",
-    "proposal": "prop_202611292307306214b_3582",
+    "proposal": "prop_202611292346019914b_17fd",
     "parts": 7,
     "problems": []
   }
@@ -6922,7 +6933,7 @@ many parts are questions), `summary`, `decisions`, `tool`.
   "params": { "source": null },
   "steps": [{ "id": "propose", "label": "Read your text and draft a proposal", "status": "done" }],
   "result": {
-    "proposal": "prop_2026112923064128603_ea80",
+    "proposal": "prop_2026112923451436803_cc52",
     "parts": 9,
     "questions": 1,
     "summary": "This is the fake assistant. It proposes 6 kind(s) of story text for you to accept or reject.",
@@ -6947,7 +6958,7 @@ Result as in `story.draft`.
   "params": {},
   "steps": [{ "id": "propose", "label": "Propose what the story bible lacks", "status": "done" }],
   "result": {
-    "proposal": "prop_2026112923064173806_c0a9",
+    "proposal": "prop_2026112923451486706_c406",
     "parts": 2,
     "questions": 1,
     "summary": "This is the fake assistant. It proposes 2 kind(s) of story text for you to accept or reject.",
@@ -6977,7 +6988,7 @@ Step: `propose` (plan). Result as in `story.draft`.
   "params": { "instruction": "Suggest an ending." },
   "steps": [{ "id": "propose", "label": "Write a proposal for your request", "status": "done" }],
   "result": {
-    "proposal": "prop_2026112923064177308_c56c",
+    "proposal": "prop_2026112923451491008_93f2",
     "parts": 3,
     "questions": 1,
     "summary": "This is the fake assistant. It proposes 3 kind(s) of story text for you to accept or reject.",
@@ -7050,7 +7061,7 @@ At least one of `preset`, `description`, `uploads`. Steps: `prepare`, `bible`
   "params": {
     "preset": "noir-ink",
     "description": "Heavy ink and wet streets.",
-    "uploads": ["up_202611292306422160a_81cb"],
+    "uploads": ["up_202611292345154020a_12a8"],
     "attach_references": true
   },
   "steps": [
@@ -7120,7 +7131,7 @@ approved, or with no drawing tool, the two sheet steps are skipped and
   "params": {
     "name": "Mara",
     "description": "Ferry pilot in her fifties, grey cropped hair.",
-    "uploads": ["up_202611292306462890l_d30d"],
+    "uploads": ["up_202611292345200510l_79ba"],
     "draw": true,
     "character": "CHAR_MARA"
   },
@@ -7738,11 +7749,11 @@ file.
           "path": "references/style/LOOK_SOFT_PENCIL_WARM_MASTER_V01.png",
           "image": {
             "path": "references/style/LOOK_SOFT_PENCIL_WARM_MASTER_V01.png",
-            "url": "/api/projects/by-hand/raw/references/style/LOOK_SOFT_PENCIL_WARM_MASTER_V01.png?v=34omx2g8zim",
+            "url": "/api/projects/by-hand/raw/references/style/LOOK_SOFT_PENCIL_WARM_MASTER_V01.png?v=34omx2hmikb",
             "width": 400,
             "height": 600,
             "bytes": 4056,
-            "mtime": "2026-11-29T23:07:32.686Z"
+            "mtime": "2026-11-29T23:46:03.515Z"
           }
         },
         {
@@ -7752,11 +7763,11 @@ file.
           "path": "characters/CHAR_NELL/refs/CHAR_NELL_TURN_MASTER_V01.png",
           "image": {
             "path": "characters/CHAR_NELL/refs/CHAR_NELL_TURN_MASTER_V01.png",
-            "url": "/api/projects/by-hand/raw/characters/CHAR_NELL/refs/CHAR_NELL_TURN_MASTER_V01.png?v=2dtmx2g90zd",
+            "url": "/api/projects/by-hand/raw/characters/CHAR_NELL/refs/CHAR_NELL_TURN_MASTER_V01.png?v=2dtmx2hmjwi",
             "width": 400,
             "height": 400,
             "bytes": 3089,
-            "mtime": "2026-11-29T23:07:34.585Z"
+            "mtime": "2026-11-29T23:46:05.250Z"
           }
         }
       ],
@@ -7787,7 +7798,7 @@ when no tool is installed to check it.
     "sheet": null,
     "outfit": null,
     "repair": false,
-    "upload": "up_202611292307370194w_f97a"
+    "upload": "up_202611292346078374w_75b0"
   },
   "steps": [
     { "id": "prepare", "label": "Prepare page 1", "status": "done" },
@@ -8115,28 +8126,28 @@ message, its cards, and the cards it ran.
   "params": {
     "key": "page:PG_001_003",
     "screen": { "key": "page:PG_001_003", "label": "Page 3", "route": "/p/the-night-ferry/pages/PG_001_003" },
-    "conversation": "conv_202611292307136472o_7dea",
+    "conversation": "conv_202611292345473712o_2c92",
     "text": "EDIT bring the last panel closer",
-    "message": "msg_202611292307136522p_0c2d",
+    "message": "msg_202611292345473782p_fc5e",
     "attachments": []
   },
   "steps": [{ "id": "reply", "label": "Answer the message", "status": "done" }],
   "result": {
-    "conversation": "conv_202611292307136472o_7dea",
+    "conversation": "conv_202611292345473712o_2c92",
     "key": "page:PG_001_003",
     "message": {
-      "id": "msg_202611292307142652s_e986",
-      "at": "2026-11-29T23:07:14Z",
-      "conversation": "conv_202611292307136472o_7dea",
+      "id": "msg_202611292345479672s_1e61",
+      "at": "2026-11-29T23:45:47Z",
+      "conversation": "conv_202611292345473712o_2c92",
       "role": "assistant",
       "text": "This is the fake assistant. You wrote: \"EDIT bring the last panel closer\". With a real tool installed, the answer comes from Claude Code or Codex. I a…",
-      "job": "job_202611292307136572q_2d20",
+      "job": "job_202611292345473832q_6bda",
       "tool": "claude",
-      "reply_to": "msg_202611292307136522p_0c2d",
+      "reply_to": "msg_202611292345473782p_fc5e",
       "screen": { "key": "page:PG_001_003", "label": "Page 3", "route": "/p/the-night-ferry/pages/PG_001_003" },
       "key": "page:PG_001_003",
       "files": ["issues/ISS_001/pages/PG_001_003/page.yaml"],
-      "commit": "1f1f59a0d26cdc5589875c782cf9170d9a23679b",
+      "commit": "bdebe743ecc221c7e7bafe7f7b5b48a31711bcd3",
       "decisions": [],
       "links": [],
       "proposal": null,

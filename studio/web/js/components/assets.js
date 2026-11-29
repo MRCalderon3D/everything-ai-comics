@@ -68,7 +68,8 @@ export async function approveAsset(ctx, candidate, { isLook, hasMaster } = {}) {
 
 /**
  * A grid of assets. Each candidate that is not yet a master gets an
- * "approve" button. `masterOf(sheet)` says whether that sheet has a master.
+ * "approve" button. `masterOf(sheet, asset)` says whether that sheet already has
+ * a master the approval would replace (for wardrobe: the same outfit).
  */
 export function assetGrid(ctx, assets, { all, isLook, masterOf, emptyText, canApprove = true, canDelete = true } = {}) {
   if (!assets.length) return emptyText ? h('p', { class: 'muted' }, emptyText) : h('div');
@@ -89,7 +90,7 @@ export function assetGrid(ctx, assets, { all, isLook, masterOf, emptyText, canAp
       h('div', { class: 'row asset-actions' },
         pending && canApprove
           ? actionButton(isLook ? t('approve.look_action') : t('approve.sheet_action'),
-            () => approveAsset(ctx, a, { isLook, hasMaster: masterOf ? masterOf(a.sheet) : false }),
+            () => approveAsset(ctx, a, { isLook, hasMaster: masterOf ? masterOf(a.sheet, a) : false }),
             { small: true, kind: 'primary' })
           : null,
         // The server says whether it can go: an approved master that pages were drawn from stays.

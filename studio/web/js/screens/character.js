@@ -257,12 +257,14 @@ function imagesPart(ctx, data, draw) {
   const groups = [];
   for (const sheet of ['turnaround', 'expressions', 'wardrobe', 'detail']) {
     const group = data.sheets && data.sheets[sheet];
-    if (!group || (!group.master && !group.candidates.length)) continue;
+    const masters = group ? group.masters || [group.master].filter(Boolean) : [];
+    if (!group || (!masters.length && !group.candidates.length)) continue;
     // The candidate a master was made from is the same image: show it once.
-    const list = [group.master, ...group.candidates.filter((c) => !c.promoted_to)].filter(Boolean);
+    const list = [...masters, ...group.candidates.filter((c) => !c.promoted_to)];
     groups.push(h('section', { class: 'stack-s' },
       h('h2', { class: 'panel-title' }, sheetName(sheet)),
-      assetGrid(ctx, list, { all, masterOf: (s) => !!(data.sheets[s] && data.sheets[s].master) }),
+      // Approving replaces a master only of the same sheet (same outfit), never another one of the kind.
+      assetGrid(ctx, list, { all, masterOf: (s, a) => masters.some((m) => (a && a.base ? m.base === a.base : true)) }),
       checkNotes(list)));
   }
   if (groups.length) nodes.push(h('div', { class: 'stack', id: 'sheets' }, groups));
