@@ -186,6 +186,9 @@ export function jobCard(job, { compact = false, open } = {}) {
           h('a', { href: `/p/${encodeURIComponent(job.project)}/decisions` }, t('jobs.answer_link')))
         : null,
       job.status === 'paused' ? pausedNotice(job) : null,
+      job.status === 'failed' && job.retryable
+        ? h('div', { class: 'row' }, button(t('jobs.retry'), { kind: 'primary', small: true, icon: 'refresh', onclick: () => resumeJob(job) }))
+        : null,
       ENDED.includes(job.status) && outcome
         ? h('p', { class: `job-outcome ${job.status === 'failed' ? 'bad' : ''}` }, outcome)
         : null,

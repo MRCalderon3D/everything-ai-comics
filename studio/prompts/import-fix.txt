@@ -1,0 +1,17 @@
+TASK
+The mechanical checks report errors in the imported pages of issue {{issue}}. Fix them in the files.
+
+COMMAND FILES TO FOLLOW
+- commands/panel-ledger.md (for ledger errors)
+- commands/page-plan.md and commands/panel-script.md (for layout and script errors)
+- skills/comic-import/SKILL.md
+
+ERRORS REPORTED
+{{errors}}
+
+INSTRUCTIONS FOR THIS RUN
+- Write every file yourself with the Write and Edit tools, one file at a time. Do not write helper scripts or generators: the only commands this run may execute are the scaffold's own scripts, called from the working directory exactly as written here (node scripts/check-continuity.js ..., node scripts/validate-workspace.js ...).
+- These pages are finished drawings: the renders are the truth. Open the render of a page before you change its file (issues/{{issue}}/pages/<PAGE_ID>/renders/).
+- Fix each error where it starts, so the file agrees with the picture: a missing transfers entry, a moved line, a state tag, a wardrobe change, an ID that does not exist. Never delete a panel, a caption or a balloon the page shows.
+- Change nothing the errors do not touch.
+- Run node scripts/check-continuity.js --root "{{workspace}}" --issue {{issue}} again and list what is still open, if anything, in the summary.

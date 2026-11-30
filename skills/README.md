@@ -35,6 +35,7 @@ authoritative one-liners from [docs/conventions.md](../docs/conventions.md).
 
 | Skill | Description |
 |---|---|
+| [comic-import](comic-import/SKILL.md) | Read a finished comic's pages and write down what they show as canon, page plans and ledger, without adding to them. |
 | [scene-blocking](scene-blocking/SKILL.md) | Stage each scene on the location map: positions, movement paths, eyelines, travel and threat directions. |
 | [page-layout](page-layout/SKILL.md) | Design the page: panel count, grid, relative panel size, reading order, and page turns. |
 | [panel-composition](panel-composition/SKILL.md) | Choose framing, angle, and staging inside the panel so the moment and the actor are unmistakable. |

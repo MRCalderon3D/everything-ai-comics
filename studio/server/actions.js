@@ -95,6 +95,8 @@ const OP_TRAITS = {
   'cover.correct': { verbs: () => ['draw', 'look'], draws: always, text: never },
   'lettering.apply': { verbs: () => ['plan'], draws: never, text: always },
   'publish.build': { verbs: () => [], draws: never, text: never },
+  // Reads every page of a finished comic; draws only the optional turnarounds.
+  'comic.import': { verbs: (p) => (p.sheets === true ? ['plan', 'draw'] : ['plan']), draws: (p) => p.sheets === true, text: never },
 };
 
 /**
@@ -123,6 +125,7 @@ const REFERENCE_MS = {
   'cover.correct': { ms: 400000 },
   'lettering.apply': { ms: 120000 },
   'publish.build': { ms: 5000 },
+  'comic.import': { ms: 1800000 },
 };
 
 // --- the actions that are not jobs --------------------------------------------------
@@ -401,11 +404,13 @@ const DIRECT = {
   },
 
   'job.resume': {
-    params: [{ name: 'job', type: 'string', required: true, description: 'A job paused because a tool ran out of its usage quota (job_...). It goes back to the queue where it stopped, with the jobs that paused behind it; what was drawn is not drawn again. Only when the person asks: the quota may still be out.' }],
+    params: [{ name: 'job', type: 'string', required: true, description: 'A job paused because a tool ran out of its usage quota (job_...). It goes back to the queue where it stopped, with the jobs that paused behind it; what was drawn is not drawn again. Only when the person asks: the quota may still be out. A failed import (comic.import) is retried the same way, from the step that failed.' }],
     validate(p, { project, services }) {
       const id = checkJob(services, project, p);
       const job = services.jobs.getRaw(project, id);
-      if (job.status !== 'paused') throw new HttpError(409, 'job_not_paused', 'This job is not paused.', undefined, { status: job.status });
+      if (job.status !== 'paused' && !(job.status === 'failed' && services.jobs.isRetryable(job))) {
+        throw new HttpError(409, 'job_not_paused', 'This job is not paused.', undefined, { status: job.status });
+      }
       return { job: id };
     },
     async run(services, project, params) {
@@ -1151,6 +1156,10 @@ function resultScreens(job) {
     case 'cover.correct': return [`cover:${issue}`];
     case 'lettering.apply':
     case 'publish.build': return [`publish:${issue}`];
+    case 'comic.import': {
+      const first = (r.issues || [])[0];
+      return [`pages:${(first && first.issue) || issue}`, 'characters', 'style'];
+    }
     default: return [];
   }
 }

@@ -22,10 +22,13 @@ const TOOL_LABELS = { claude: 'Claude Code', codex: 'Codex' };
  * proposal. They get the IDs that already exist, to reuse them (entities.js).
  */
 const ENTITY_KINDS = ['story.propose', 'story.update', 'character.write', 'entities.derive', 'pages.breakdown',
-  'pages.plan', 'pages.fix', 'page.revise', 'cover.write', 'chat'];
+  'pages.plan', 'pages.fix', 'page.revise', 'cover.write', 'chat', 'import.canon', 'import.breakdown', 'import.pages', 'import.fix'];
 
-/** Prompt kinds allowed to write the story bible: a change the person asked for in their own words. */
-const UNGUARDED = ['story.update'];
+/**
+ * Prompt kinds allowed to write the story bible: a change the person asked
+ * for in their own words, or the canon read from a comic they made.
+ */
+const UNGUARDED = ['story.update', 'import.canon'];
 
 function aiTimeoutMs() {
   const value = Number.parseInt(process.env.STUDIO_AI_TIMEOUT_MS || '', 10);

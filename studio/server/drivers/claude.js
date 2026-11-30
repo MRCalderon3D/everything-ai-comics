@@ -17,7 +17,10 @@
 const path = require('path');
 const { SCAFFOLD_ROOT } = require('../util');
 
-const WRITE_TOOLS = 'Read,Write,Edit,Glob,Grep,Bash(node scripts/*)';
+// The scaffold's scripts, by the relative path the prompts give and by the absolute
+// path the tool sometimes writes instead (forward slashes, as it writes them).
+const SCRIPTS_ABS = `${SCAFFOLD_ROOT.split(path.sep).join('/')}/scripts/*`;
+const WRITE_TOOLS = `Read,Write,Edit,Glob,Grep,Bash(node scripts/*),Bash(node ${SCRIPTS_ABS})`;
 const READ_TOOLS = 'Read,Glob,Grep';
 const STRIPPED_ENV = ['CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT'];
 const DEFAULT_TIMEOUT_MS = 30 * 60 * 1000;

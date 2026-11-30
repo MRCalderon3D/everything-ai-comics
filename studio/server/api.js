@@ -34,11 +34,14 @@ const JSON_LIMIT = 1024 * 1024;
 const FILE_SAVE_LIMIT = 3 * 1024 * 1024;
 const IMAGE_UPLOAD_LIMIT = 25 * 1024 * 1024;
 const TEXT_UPLOAD_LIMIT = 2 * 1024 * 1024;
+// A finished comic: a PDF or a CBZ of a whole issue.
+const COMIC_UPLOAD_LIMIT = 300 * 1024 * 1024;
 const LETTERED_LIMIT = 60 * 1024 * 1024;
 
 const UPLOAD_KINDS = {
   image: { ext: ['.png', '.jpg', '.jpeg', '.webp'], limit: IMAGE_UPLOAD_LIMIT },
   source: { ext: ['.txt', '.md', '.fountain'], limit: TEXT_UPLOAD_LIMIT },
+  comic: { ext: ['.pdf', '.cbz', '.zip'], limit: COMIC_UPLOAD_LIMIT },
 };
 
 const DIFF_MAX_FILES = 100;
@@ -498,7 +501,7 @@ function createApi(services) {
     const ext = path.extname(name).toLowerCase();
     const kind = Object.keys(UPLOAD_KINDS).find((k) => UPLOAD_KINDS[k].ext.includes(ext));
     if (!name || !kind) {
-      throw new HttpError(415, 'unsupported_file', 'Uploads take images (png, jpg, jpeg, webp) and text sources (txt, md, fountain). Give the file name as ?name=.');
+      throw new HttpError(415, 'unsupported_file', 'Uploads take images (png, jpg, jpeg, webp), text sources (txt, md, fountain) and comics to import (pdf, cbz, zip). Give the file name as ?name=.');
     }
     const body = await readBody(req, UPLOAD_KINDS[kind].limit);
     if (!body.length) throw new HttpError(400, 'empty_upload', 'The upload is empty.');
@@ -517,6 +520,11 @@ function createApi(services) {
       meta.width = info.width;
       meta.height = info.height;
       meta.format = info.format;
+    } else if (kind === 'comic') {
+      const head = body.subarray(0, 5).toString('latin1');
+      if (ext === '.pdf' ? head !== '%PDF-' : body.readUInt32LE(0) !== 0x04034b50) {
+        throw new HttpError(415, 'not_a_comic', `The file is not a ${ext === '.pdf' ? 'PDF' : 'CBZ or ZIP archive'}.`);
+      }
     } else if (body.includes(0)) {
       throw new HttpError(415, 'not_text', 'The file does not look like text.');
     }

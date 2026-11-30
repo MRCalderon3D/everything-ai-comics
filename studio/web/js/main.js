@@ -23,6 +23,7 @@ route('/p/:id/characters/:char', () => import('/js/screens/character.js'), { scr
 route('/p/:id/places', () => import('/js/screens/places.js'), { screen: 'places' });
 route('/p/:id/places/:kind/:entity', () => import('/js/screens/place.js'), { screen: 'places' });
 route('/p/:id/pages', () => import('/js/screens/pages.js'), { screen: 'pages' });
+route('/p/:id/import', () => import('/js/screens/import.js'), { screen: 'pages' });
 route('/p/:id/pages/:page', () => import('/js/screens/page.js'), { screen: 'pages' });
 route('/p/:id/check', () => import('/js/screens/check.js'), { screen: 'check' });
 route('/p/:id/check/:page', () => import('/js/screens/check.js'), { screen: 'check' });

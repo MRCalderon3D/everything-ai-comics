@@ -267,6 +267,24 @@ change as a new look. Starter presets are in
 
 ## 5. Ingest references and develop the masters
 
+If the comic already exists (finished pages, as a PDF, a CBZ or page
+images), skip the planning steps and import it:
+
+```
+/import-comic
+```
+
+The assistant splits the files into pages, files each page as the first
+render of `PG_<issue>_<page>`, and writes the canon, the cast, the places,
+the style and one `page.yaml` per page from what is drawn, lettering copied
+word for word. Each imported page is approved by you, not reviewed by a
+tool, and its review file says so. Give it the character sheets you already
+have as well: each one is matched to the character it shows and approved as
+that character's turnaround. For a character with no sheet, the faces are
+filed as identity references; draw and approve a turnaround before planning
+new pages with them (step 5 below). The next issue then opens from the state the last
+imported page ends in.
+
 If you have material of your own, drop it into
 `production/references/inbox/` and run:
 

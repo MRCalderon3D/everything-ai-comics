@@ -135,6 +135,29 @@
       ]
     },
     {
+      "name": "import-comic",
+      "file": "commands/import-comic.md",
+      "description": "Bring a finished comic (PDF, CBZ or page images) into a workspace as canon, page plans and approved renders, so it can be changed and continued.",
+      "agents": [
+        "editor-in-chief",
+        "art-director",
+        "character-designer",
+        "environment-designer",
+        "layout-artist",
+        "comic-writer",
+        "letterer",
+        "continuity-editor"
+      ],
+      "skills": [
+        "comic-import",
+        "reference-ingestion",
+        "visual-style-development",
+        "page-layout",
+        "comic-scripting",
+        "state-tracking"
+      ]
+    },
+    {
       "name": "issue-breakdown",
       "file": "commands/issue-breakdown.md",
       "description": "Break one issue into scenes and beats with cast, geography, and a page budget per beat.",

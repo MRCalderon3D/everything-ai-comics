@@ -82,6 +82,13 @@ function isCancel(err) {
 }
 
 /** The job as the API returns it (step results stay internal). */
+/**
+ * Operations whose failed jobs can be retried from the step that failed, the
+ * finished steps kept: their work is long and the steps already done cannot
+ * simply run again (an import has filed its pages).
+ */
+const RETRYABLE = new Set(['comic.import']);
+
 function view(job) {
   if (!job) return null;
   const out = {};
@@ -90,6 +97,8 @@ function view(job) {
     'read_only', 'origin', 'story_proposals', 'added_entities', 'paused']) {
     out[key] = job[key] === undefined ? null : job[key];
   }
+  // A failed job of an operation that can carry on from the failed step (comic.import).
+  out.retryable = job.status === 'failed' && RETRYABLE.has(job.op);
   return out;
 }
 
@@ -389,6 +398,7 @@ class JobManager {
    */
   resume(project, id, { siblings = true } = {}) {
     const job = this.getRaw(project, id);
+    if (job.status === 'failed' && RETRYABLE.has(job.op)) return this.retry(project, job);
     if (job.status !== 'paused') {
       throw new HttpError(409, 'job_not_paused', 'This job is not paused.', undefined, { status: job.status });
     }
@@ -422,6 +432,39 @@ class JobManager {
     }
     setImmediate(() => this.pump(project));
     return { job: view(job), resumed: all.map(view) };
+  }
+
+  /**
+   * Retry a failed job of a retryable operation from the step that failed:
+   * the finished steps keep their results and commits, the failed and the
+   * pending ones run again.
+   * @returns {{job: object, resumed: object[]}}
+   */
+  retry(project, job) {
+    job.status = 'queued';
+    job.error = null;
+    job.ended_at = null;
+    job.retried = { at: nowIso() };
+    for (const step of job.steps) {
+      if (step.status === 'failed' || step.status === 'cancelled') {
+        step.status = 'pending';
+        step.note = null;
+      }
+    }
+    const q = this.queue(project);
+    (job.read_only ? q.lane.queued : q.queued).unshift(job.id);
+    this.positions(project);
+    this.log(project, job, 'retried by the person from the step that failed', '-');
+    this.save(project, job);
+    this.emit(project, job);
+    this.settledHook(project, job);
+    setImmediate(() => this.pump(project));
+    return { job: view(job), resumed: [view(job)] };
+  }
+
+  /** True when a failed job can be retried from the step that failed. */
+  isRetryable(job) {
+    return !!job && job.status === 'failed' && RETRYABLE.has(job.op);
   }
 
   /** The paused jobs of a project, oldest first. */

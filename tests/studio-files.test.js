@@ -139,7 +139,7 @@ async function projectsAndFiles() {
     assert.deepStrictEqual(r.body.operations.map((o) => o.name), [
       'project.setup', 'story.update', 'story.draft', 'story.complete', 'story.suggest', 'style.define', 'style.look', 'character.create', 'character.update',
       'character.sheet', 'entities.derive', 'pages.plan', 'pages.generate', 'page.review', 'page.correct',
-      'page.manual', 'cover.create', 'cover.correct', 'lettering.apply', 'publish.build', 'chat.turn',
+      'page.manual', 'cover.create', 'cover.correct', 'lettering.apply', 'publish.build', 'chat.turn', 'comic.import',
     ]);
     assert.ok(r.body.operations.every((o) => o.title && o.summary && Array.isArray(o.params)));
 

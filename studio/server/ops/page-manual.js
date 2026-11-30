@@ -24,10 +24,10 @@ const path = require('path');
 const S = require('../scaffold');
 const pipeline = require('../pipeline');
 const files = require('../files');
-const { msg, t } = require('../i18n');
+const { msg } = require('../i18n');
 const { OpError } = require('../jobs');
 const { HttpError, SCAFFOLD_ROOT } = require('../util');
-const { bad, bool, requirePage, requireIssue, lookState, ISSUE_RE, PAGE_RE, ENTITY_RE } = require('./shared');
+const { bad, bool, requirePage, requireIssue, lookState, uploadProvider, ISSUE_RE, PAGE_RE, ENTITY_RE } = require('./shared');
 
 const SHEETS = ['turnaround', 'expressions', 'wardrobe', 'plate', 'prop', 'look'];
 
@@ -43,21 +43,6 @@ function assembledProvider() {
   const wide = Object.assign({}, manual, { capabilities: Object.assign({}, manual.capabilities, { referenceImages: Infinity }) });
   wide.compile = (pkg, options = {}) => compileHandoff(wide, pkg, options, 'The person put the panels together in the layout of page.yaml and supplied the page.');
   return wide;
-}
-
-/** The manual provider (or `base`) with a generate() that returns the uploaded image. */
-function uploadProvider(buffer, format, uploadName, lang, base) {
-  const manual = base || S.providers.loadImageProvider('manual');
-  const common = require(path.join(SCAFFOLD_ROOT, 'providers', 'lib', 'common.js'));
-  return Object.assign({}, manual, {
-    async generate(requestSpec) {
-      const record = common.makeRecord(requestSpec, { status: 'pending' });
-      common.markSucceeded(record, t(lang, 'record.supplied.summary', { name: uploadName }), [`inline image 1 (${format})`]);
-      record._media = [{ data_base64: buffer.toString('base64'), format }];
-      record.notes = t(lang, 'record.supplied.notes');
-      return record;
-    },
-  });
 }
 
 /** The label of the first step, by what the image is for. */

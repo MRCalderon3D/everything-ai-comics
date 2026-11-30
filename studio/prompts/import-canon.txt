@@ -1,0 +1,38 @@
+TASK
+Read a finished comic the person made and write the canon of this project from it: story bible, series plan, characters, places, props and, unless it is already defined, the style.
+
+COMMAND FILES TO FOLLOW, IN THIS ORDER
+- commands/import-comic.md, steps 2 to 4
+- skills/comic-import/SKILL.md, "Reading the pages", "Canon from pictures" and "Crops"
+- commands/character-bible.md, commands/location-bible.md and commands/prop-bible.md for the shape of each file
+{{#if write_style}}- commands/style-bible.md for the style bible, the colour script and the style block
+{{/if}}
+THE PAGES
+These are the finished pages, in reading order. Open every one of them (they are images) before you write anything.
+{{pages}}
+{{#if sources}}
+SOURCE TEXTS THE PERSON UPLOADED
+Read them: they settle names and facts the pictures cannot show. Where a text and a page disagree, the page wins for what is drawn; say so under "decisions".
+{{sources}}
+{{/if}}{{#if character_sheets}}
+CHARACTER SHEETS THE PERSON ALREADY HAS
+Open every one of them (they are images). Each is labelled S1, S2... A sheet may show one character (a turnaround, a full sheet with expressions) or several side by side (a cast board). The heading drawn on a sheet and its file name often say who it is; the face, build and clothes on the pages settle it.
+{{character_sheets}}
+{{/if}}{{#if notes}}
+WHAT THE PERSON SAYS ABOUT THE COMIC
+<<<
+{{notes}}
+>>>
+{{/if}}
+INSTRUCTIONS FOR THIS RUN
+- Write every file yourself with the Write and Edit tools, one file at a time. Do not write helper scripts or generators: the only commands this run may execute are the scaffold's own scripts, called from the working directory exactly as written here (node scripts/check-continuity.js ..., node scripts/validate-workspace.js ...).
+- The issues being imported are {{issue_list}}. Write story/series-plan.yaml with one entry for each of them: the title the comic gives it (or a short one you choose and report), a summary of what happens, page_budget equal to its page count, status published. Keep any other issue the file already has.
+- Write story/story-bible.yaml from the pages: premise, world rules, the facts the pages establish (provenance source), and each recurring character's arc so far. This run may write the story bible: the comic is the person's own.
+- One character file (character.yaml and wardrobe.yaml) per recurring character, status draft, described from how they are drawn. Extras seen once stay out. Reuse an ID from IDS THAT ALREADY EXIST when it is the same person.
+- One location file with its map per recurring place, and one prop file per object the story tracks across panels.
+{{#if write_style}}- Write style/style-bible.md, style/color-script.md and style/style-block.txt for the look {{look_id}}, from the drawing. The style block has no "#" comment lines when you finish. Make color_mode and spot_colors in project.yaml agree with the pages, and fill the lettering block of project.yaml except lettering.mode.
+- Choose the page that shows the style best and return its page ID in data.look_page.
+{{/if}}{{#if style_defined}}- The style of this project is already defined and approved. Do not write the style files.
+{{/if}}- For each main character, return up to four crops in data.characters: [{"id": "<CHAR_ID>", "crops": [{"page": "<PAGE_ID>", "box": {"x": 0.1, "y": 0.2, "w": 0.3, "h": 0.4}, "view": "front|three_quarter|profile|back"}]}]. A box is in fractions of the page image from its top-left corner: one panel area where that character is seen clearly and, as far as possible, alone. Prefer different views.
+{{#if character_sheets}}- For each character sheet that shows a character you wrote a file for, return an entry in data.sheets: [{"sheet": "S1", "id": "<CHAR_ID>"}]. For a sheet with several characters side by side, return one entry per character with "box": the part of the sheet that shows only that character (its column or cell, heading included), in fractions of the sheet image from its top-left corner, as for crops. One sheet per character: when two sheets show the same one, return the fuller one. Leave out a sheet that shows nobody in the pages and say so under "decisions". Where a sheet and the pages disagree on a detail, describe the character as the pages draw it and say so under "decisions".
+{{/if}}- Do not write issue, scene or page files in this run, and do not touch the renders.

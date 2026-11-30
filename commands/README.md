@@ -35,6 +35,7 @@ Any directory that holds a `project.yaml` works the same way.
 | [prop-bible](prop-bible.md) | `prop.yaml` per object, with its appearance, hands required, and custody and state timelines. |
 | [style-bible](style-bible.md) | The style bible, the color script, the lettering style, and the frozen `style-block.txt`. |
 | [ingest-references](ingest-references.md) | The user's own reference material analyzed, filed, and registered in `references/manifest.yaml` with one role each. |
+| [import-comic](import-comic.md) | A comic the user already finished (PDF, CBZ, page images) rebuilt as a workspace: canon, cast, places, style, one `page.yaml` per page, the pages as approved renders, the cast's faces cut out as identity references. |
 | [visual-development](visual-development.md) | Master references (look page, character sheets, plates, prop references) with generation records, registered and submitted for approval. |
 
 ## Page planning
@@ -81,6 +82,7 @@ Any directory that holds a `project.yaml` works the same way.
 /story-bible                 # resolve blocking questions here
 /series-plan
 /ingest-references           # only if you bring your own reference material
+/import-comic                # instead of the steps above, when the comic already exists
 /character-bible
 /location-bible
 /prop-bible

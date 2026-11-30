@@ -46,17 +46,17 @@ character-designer, environment-designer, layout-artist, penciller, colorist,
 letterer, continuity-editor, prompt-director, image-generation-specialist,
 visual-reviewer, prepress-specialist, production-qa.
 
-**Commands (27):** project-init, source-analyze, story-bible, series-plan,
+**Commands (28):** project-init, source-analyze, story-bible, series-plan,
 character-bible, location-bible, prop-bible, style-bible, visual-development,
-ingest-references, issue-breakdown, page-plan, panel-script, thumbnails,
+ingest-references, import-comic, issue-breakdown, page-plan, panel-script, thumbnails,
 panel-ledger, smart-page, reference-plan, generate-pages, visual-review,
 repair-page, lettering, cover, continuity-review, build-edition,
 full-production, humanize, self-review.
 
-**Skills (29):** source-analysis, adaptation, narrative-structure,
+**Skills (30):** source-analysis, adaptation, narrative-structure,
 comic-scripting, text-humanization, character-consistency,
 character-sheet-generation, location-design, location-mapping,
-visual-style-development, color-scripting, reference-ingestion, scene-blocking,
+visual-style-development, color-scripting, reference-ingestion, comic-import, scene-blocking,
 page-layout, panel-composition, sequential-storytelling, thumbnailing,
 performance-direction, balloon-lettering, state-tracking, reference-selection,
 production-orchestration, self-evaluation, prompt-compilation, image-generation,
@@ -148,6 +148,7 @@ All agents use `model: sonnet`.
 | visual-style-development | visual | Define the comic's visual language (line, tone, texture, rendering) as an enforceable style bible. |
 | color-scripting | visual | Plan palette, spot color, and tonal progression per scene and page. |
 | reference-ingestion | visual | Analyze user-supplied reference material and turn it into bible entries and registered reference assets. |
+| comic-import | production | Read a finished comic's pages and write down what they show as canon, page plans and ledger, without adding to them. |
 | scene-blocking | production | Stage each scene on the location map: positions, movement paths, eyelines, travel and threat directions. |
 | page-layout | production | Design the page: panel count, grid, relative panel size, reading order, and page turns. |
 | panel-composition | production | Choose framing, angle, and staging inside the panel so the moment and the actor are unmistakable. |
@@ -267,6 +268,7 @@ rule layers apply, what to defer.
 | style-bible | Lock the visual language: line, tone, color mode, lettering style, and the frozen style block. | art-director, colorist, letterer | visual-style-development, color-scripting |
 | visual-development | Generate and iterate the master references: character sheets, location plates, and look pages. | art-director, character-designer, environment-designer | visual-style-development, character-sheet-generation, location-design |
 | ingest-references | Analyze user-supplied reference material and fold it into the bibles and the reference registry with provenance. | art-director, character-designer, environment-designer | reference-ingestion, visual-style-development |
+| import-comic | Bring a finished comic (PDF, CBZ or page images) into a workspace as canon, page plans and approved renders, so it can be changed and continued. | editor-in-chief, art-director, character-designer, environment-designer, layout-artist, comic-writer, letterer, continuity-editor | comic-import, reference-ingestion, visual-style-development, page-layout, comic-scripting, state-tracking |
 | issue-breakdown | Break one issue into scenes and beats with cast, geography, and a page budget per beat. | editor-in-chief, comic-writer, layout-artist | narrative-structure, scene-blocking |
 | page-plan | Plan every page of an issue: panel count, grid, panel sizes, reading order, and page turns. | layout-artist, comic-writer | page-layout, sequential-storytelling |
 | panel-script | Write the full panel script for planned pages: framing, cast, action, acting, and exact lettering text. | comic-writer, penciller, letterer | comic-scripting, panel-composition, performance-direction |

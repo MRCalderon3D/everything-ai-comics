@@ -199,6 +199,7 @@ export function view(ctx, data) {
   const selected = ctx.ui.selected || (ctx.ui.selected = new Set());
   for (const id of [...selected]) if (!pages.some((p) => p.id === id)) selected.delete(id);
   const overruled = pages.filter((p) => p.overruled).length;
+  const imported = pages.filter((p) => p.imported).length;
   const lastId = pages.length ? pages.map((p) => p.id).sort().pop() : null;
 
   const toolbar = h('div', { class: 'pages-toolbar' });
@@ -280,7 +281,8 @@ export function view(ctx, data) {
 
   let images;
   if (!pages.length) {
-    images = emptyState(t('pages.empty_title'), t('pages.empty_body'));
+    images = emptyState(t('pages.empty_title'), t('pages.empty_body'),
+      h('a', { class: 'btn', href: `${base}/import` }, t('pages.import_link')));
   } else {
     const missing = pages.filter((p) => !p.passes).length;
     images = h('div', { class: 'stack' },
@@ -297,8 +299,9 @@ export function view(ctx, data) {
     screenHead({
       title: t('screen.pages'),
       lede: pages.length
-        ? t('pages.lede', { pages: counts.pages, approved: counts.plan_approved, drawn: counts.rendered, passed: counts.passed - overruled, flagged: counts.flagged })
+        ? t('pages.lede', { pages: counts.pages, approved: counts.plan_approved, drawn: counts.rendered, passed: counts.passed - overruled - imported, flagged: counts.flagged })
           + (overruled ? ` ${tn('pages.lede_overruled', overruled)}` : '')
+          + (imported ? ` ${tn('pages.lede_imported', imported)}` : '')
         : t('pages.lede_empty', { budget: counts.planned_budget || 0 }),
       actions: pages.length ? [cleanupButton(ctx, `pages:${data.id}`)] : null,
     }),

@@ -34,6 +34,7 @@ const MODULES = [
   './lettering-apply',
   './publish-build',
   './chat-turn',
+  './comic-import',
 ];
 
 const ops = new Map();

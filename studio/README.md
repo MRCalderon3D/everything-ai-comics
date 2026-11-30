@@ -101,7 +101,7 @@ Claude Code:
 claude -p --output-format stream-json --verbose --json-schema <schema>
        --setting-sources project --strict-mcp-config
        --permission-mode acceptEdits
-       --allowedTools "Read,Write,Edit,Glob,Grep,Bash(node scripts/*)"
+       --allowedTools "Read,Write,Edit,Glob,Grep,Bash(node scripts/*),Bash(node <scaffold>/scripts/*)"
        --add-dir <project dir> [--model <model>] [--resume <session id>]
 ```
 
@@ -435,6 +435,40 @@ lists what depends on it. Each delete is one commit, so History can bring it
 back; uploads live outside the history, and the confirmation says so. The
 workspace checks run after, and the answer says if anything broke. The chat
 can delete too, always as a card the person runs.
+
+## A comic you already made
+
+A finished comic comes in through "From a finished comic" on the New
+project screen, or "Import a comic you already made" on an empty Pages
+screen. Each issue is a PDF, a CBZ (or any ZIP of page images), or the page
+images in reading order; the script, the source text and notes on the cast
+can go along with them. The `comic.import` job splits the files into pages
+(`scripts/lib/comic-pages.js`, no dependencies) and files each page as the
+first render of its page. Claude then reads every page and writes the story
+bible, the series plan, a file for each recurring character, place and
+object, the style, and one `page.yaml` per page with the panels, the
+ledger and the lettering copied as drawn.
+
+Your pages are not redrawn and not judged. Each one gets a generation record
+that says a person supplied it and a review by `human` that passes with
+every check marked not applicable: importing it was the approval, and no
+tool compared it with anything. The page that shows the style best becomes
+the look master.
+
+Bring the character sheets you already have too: a turnaround, a full sheet
+with expressions, or a cast board with several characters. Claude works out
+who each one shows (a board is cut into one part per character) and each
+becomes that character's approved turnaround, supplied by you, the same as
+an image you make by hand. For a character with no sheet, the faces are cut
+out of the panels as identity references, which are likeness sources and
+not identity masters, so that character still needs an approved turnaround
+before a new page can draw them. The import can draw those turnarounds from
+the crops for you to approve. A PDF whose pages are vector art, or scanned bilevel images, is
+refused with a request for images or a CBZ; a crop needs a PNG page.
+
+After the import the project is like any other. A page can be corrected,
+the cover added and the edition built, and a new issue opens from the state
+the last imported page leaves its characters in.
 
 ## The next issue
 

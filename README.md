@@ -161,6 +161,15 @@ review is marked as not independent. The history needs git.
 | Cover | Optional. Describe it or let the AI propose one. |
 | Publish | Build PDF, CBZ, EPUB, a web reader, or one image per page. |
 
+A comic you already finished comes in as well: give it the PDF, the CBZ or
+the page images of each issue, plus the character sheets you already have,
+and the studio writes the story, the cast, the places, the style and a plan
+of every page from what is drawn. Your sheets become the approved
+turnarounds of the characters they show. Your pages
+become the approved pages of the project, ready to be corrected or continued
+with a new issue in the same style (`/import-comic` does the same from an
+editor).
+
 ![The Characters screen: the cast as a grid of approved turnaround sheets, each with its role and a short description](docs/images/studio-characters.png)
 
 Every step shows the text and the images of what is being made. You change

@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+- Import a finished comic: `/import-comic` (with the `comic-import` skill)
+  and, in the web studio, "From a finished comic" on the New project screen
+  or "Import a comic you already made" on the Pages screen (`comic.import`).
+  Each issue is a PDF, a CBZ or ZIP, or page images; the pages become the
+  approved renders of new pages, and the AI writes the canon, the cast, the
+  places, the style and every `page.yaml` from them. The look master is a
+  page of the comic. The character sheets the person already has (a
+  turnaround, a full sheet, a cast board) go along with the pages: each is
+  matched to the character it shows, a board is cut into one part per
+  character, and the sheet becomes that character's approved turnaround.
+  The characters with no sheet are cut out of the panels as identity
+  references, and their turnarounds can be drawn from those crops. Uploads
+  take PDF, CBZ and ZIP files (kind `comic`, up to 300 MB).
+  `scripts/lib/comic-pages.js` splits them into pages with no dependencies.
+
+- Web studio, correcting an imported page failed with "There is no plan to
+  check the image against": an imported page has no `reference-plan.yaml`,
+  and the touch-up compiled its package without one. The studio now builds
+  the missing reference plan before it compiles a page. A change request
+  sent again while the same request is still open (after a run that failed)
+  is reused by `addUserRequest`, so the touch-up does not carry it twice.
+
 - Web studio, the picture of a character, place or prop: it was the last
   approved master by file name, so approving a wardrobe or expressions sheet
   replaced the turnaround on the Characters screen. It is now chosen by

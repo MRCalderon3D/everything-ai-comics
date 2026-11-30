@@ -49,6 +49,10 @@
  *               NOGUIDE in the message turns that off
  *   WRITEBIBLE  (chat, character) the run writes the story bible directly,
  *               which the studio undoes
+ *   GIVEUP      (import) the page files are written, then the step reports
+ *               a failure, as a tool that could not run a check does
+ *   IMPORTFAILONCE (import) the first page batch of each issue fails before
+ *               writing anything; a retry goes through
  *   SHEETFLAG   (character description) the identity check of a sheet drawn
  *               from the master fails once; SHEETFLAGALWAYS fails every time
  */
@@ -65,6 +69,8 @@ const CHECKS = ['identity', 'cast_count', 'position', 'movement', 'role_causalit
   'page_structure', 'style_fidelity'];
 
 let sessions = 0;
+// IMPORTFAILONCE: the issues whose page files already failed once.
+const importFailed = new Set();
 
 function has(text, word) {
   return new RegExp(`\\b${word}\\b`).test(String(text || ''));
@@ -480,6 +486,84 @@ const handlers = {
       text: 'Placeholder: the figures stand left and right of the room and hold nothing, because the text does not say.',
     }));
     out.summary = `Planned ${pageIds.length} page(s) with three panels each.`;
+  },
+
+  // The import of a finished comic: placeholder canon, scenes and pages
+  // written the way the planning handlers write them, two characters
+  // with one crop each, and the first page as the look page.
+  'import.canon'(task, out) {
+    const { root, vars } = task;
+    if (vars.write_style) handlers['style.define']({ root, vars: { look_id: vars.look_id }, text: '' }, out);
+    const cast = [['CHAR_LEAD', 'Lead'], ['CHAR_FRIEND', 'Friend']];
+    for (const [id, name] of cast) {
+      if (!ws.loadCharacter(root, id)) {
+        handlers['character.write']({ root, vars: { character_id: id, name, description: `${name}, as the imported pages draw them.` }, text: '' }, out);
+      }
+    }
+    const made = ensureLocation(root, out);
+    const planRel = 'story/series-plan.yaml';
+    const plan = ws.loadYaml(ws.abs(root, planRel)) || { title: 'Imported comic', issues: [] };
+    plan.issues = Array.isArray(plan.issues) ? plan.issues : [];
+    for (const m of String(vars.issue_list || '').matchAll(/(ISS_(\d{3})) \((\d+) pages\)/g)) {
+      const entry = { id: m[1], number: parseInt(m[2], 10), title: `Imported ${parseInt(m[2], 10)}`, summary: 'What the imported pages show.', page_budget: parseInt(m[3], 10), status: 'published' };
+      const at = plan.issues.findIndex((i) => i && i.id === m[1]);
+      if (at === -1) plan.issues.push(entry);
+      else plan.issues[at] = Object.assign({}, plan.issues[at], entry);
+    }
+    plan.issues.sort((a, b) => a.number - b.number);
+    writeYaml(root, planRel, plan, out.files, 'Schema: schemas/series-plan.schema.json');
+    const pages = [...String(vars.pages || '').matchAll(/PG_\d{3}_\d{3}/g)].map((m) => m[0]);
+    // The friend first appears in the last issue imported: a page not written yet while the first one is checked.
+    const lastIssue = pages.length ? pages[pages.length - 1].slice(3, 6) : null;
+    if (lastIssue && lastIssue !== pages[0].slice(3, 6)) {
+      const friend = ws.loadCharacter(root, 'CHAR_FRIEND');
+      if (friend && !friend.first_appearance) {
+        friend.first_appearance = `PG_${lastIssue}_001`;
+        writeYaml(root, 'characters/CHAR_FRIEND/character.yaml', friend, out.files, 'Schema: schemas/character.schema.json');
+      }
+    }
+    out.data.look_id = vars.look_id;
+    out.data.look_page = pages[0] || null;
+    out.data.characters = cast.map(([id], i) => ({
+      id,
+      crops: pages[0] ? [{ page: pages[0], box: { x: 0.1 + i * 0.45, y: 0.1, w: 0.4, h: 0.4 }, view: 'front' }] : [],
+    }));
+    out.data.locations = made ? [made] : [];
+    // Sheets the person uploaded: S1 is the lead's whole sheet, S2 a board whose left half shows the friend.
+    const given = [...String(vars.character_sheets || '').matchAll(/\((S\d+):/g)].map((m) => m[1]);
+    out.data.sheets = [];
+    if (given.includes('S1')) out.data.sheets.push({ sheet: 'S1', id: 'CHAR_LEAD' });
+    if (given.includes('S2')) out.data.sheets.push({ sheet: 'S2', id: 'CHAR_FRIEND', box: { x: 0, y: 0, w: 0.5, h: 1 } });
+    out.summary = `Read ${pages.length} page(s): two characters, one place${vars.write_style ? ' and the style' : ''}.`;
+  },
+
+  'import.breakdown'(task, out) {
+    handlers['pages.breakdown'](task, out);
+    const issue = ws.loadIssue(task.root, task.vars.issue);
+    if (issue) {
+      issue.status = 'published';
+      writeYaml(task.root, `issues/${task.vars.issue}/issue.yaml`, issue, out.files, 'Schema: schemas/issue.schema.json');
+    }
+  },
+
+  async 'import.pages'(task, out, signal) {
+    const key = `${task.root}#${task.vars.issue}`;
+    if (has(task.text, 'IMPORTFAILONCE') && !importFailed.has(key)) {
+      importFailed.add(key);
+      out.status = 'failed';
+      out.summary = 'The fake importer was told to fail once (IMPORTFAILONCE), before writing anything.';
+      return;
+    }
+    await handlers['pages.plan'](task, out, signal);
+    out.summary = `Wrote ${(task.vars.page_list || []).length} page file(s) from the imported pages.`;
+    if (has(task.text, 'GIVEUP')) {
+      out.status = 'failed';
+      out.summary = 'The fake importer wrote the page files, then gave up (GIVEUP).';
+    }
+  },
+
+  'import.fix'(task, out) {
+    out.summary = 'Looked at the reported errors. The fake importer has nothing to change.';
   },
 
   'page.revise'(task, out) {
@@ -985,7 +1069,8 @@ async function run(options) {
     if (answers.length) out.decisions.push(`Went with the answer given: ${answers.map((a) => a.answer).join(', ')}.`);
     for (const rel of out.files) emit(`writing ${rel}`);
     return finish({
-      status: 'done',
+      // A handler may report a failure after it wrote files, as a real tool sometimes does.
+      status: out.status || 'done',
       summary: out.summary,
       files_written: [...new Set(out.files)],
       decisions: out.decisions,

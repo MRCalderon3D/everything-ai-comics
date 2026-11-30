@@ -14,6 +14,7 @@ custom prompts; never edit them here.
 - full-production
 - generate-pages
 - humanize
+- import-comic
 - ingest-references
 - issue-breakdown
 - lettering

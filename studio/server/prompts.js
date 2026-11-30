@@ -38,6 +38,10 @@ const TEMPLATES = {
   'cover.write': 'cover.txt',
   'lettering.place': 'lettering.txt',
   chat: 'chat.txt',
+  'import.canon': 'import-canon.txt',
+  'import.breakdown': 'import-breakdown.txt',
+  'import.pages': 'import-pages.txt',
+  'import.fix': 'import-fix.txt',
 };
 
 function template(file) {

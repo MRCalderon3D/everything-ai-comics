@@ -78,6 +78,8 @@ export function verdictClass(v) {
 export function verdictWords(v) {
   if (!v || !v.verdict) return t('verdict.none');
   if (isOverruled(v)) return t('verdict.overruled');
+  // A finished page brought in by an import: approved by the person, checked by no tool.
+  if (v.imported) return t('verdict.imported');
   if (approvedWithNotes(v)) return tn('verdict.approved_notes', acceptedNotes(v));
   const outcome = outcomeOf(v);
   const open = openCount(v);
@@ -100,8 +102,8 @@ export function verdictChip(v) {
   const approval = approvalOf(v);
   return h('span', { class: 'verdict-group' },
     h('span', { class: `verdict ${verdictClass(v)}` }, verdictWords(v)),
-    v.independent === false ? h('span', { class: 'verdict-note' }, t('verdict.not_independent_short')) : null,
-    approval === 'approved' && !isOverruled(v) && !approvedWithNotes(v) ? h('span', { class: 'verdict-human' }, t('verdict.approved_by_you')) : null);
+    v.independent === false && !v.imported ? h('span', { class: 'verdict-note' }, t('verdict.not_independent_short')) : null,
+    approval === 'approved' && !isOverruled(v) && !approvedWithNotes(v) && !v.imported ? h('span', { class: 'verdict-human' }, t('verdict.approved_by_you')) : null);
 }
 
 function checkRow(key, check) {

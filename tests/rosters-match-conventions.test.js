@@ -16,14 +16,14 @@ function asSortedSet(list) {
 
 // counts declared in conventions.md headers
 assert.strictEqual(rosters.counts.agents, 16);
-assert.strictEqual(rosters.counts.commands, 27);
-assert.strictEqual(rosters.counts.skills, 29);
+assert.strictEqual(rosters.counts.commands, 28);
+assert.strictEqual(rosters.counts.skills, 30);
 assert.strictEqual(rosters.counts.providers, 7);
 assert.strictEqual(rosters.counts.rules, 35);
 assert.strictEqual(rosters.agents.length, 16, `parsed ${rosters.agents.length} agent names`);
-assert.strictEqual(rosters.commands.length, 27);
+assert.strictEqual(rosters.commands.length, 28);
 assert.ok(rosters.commands.includes('cover'));
-assert.strictEqual(rosters.skills.length, 29);
+assert.strictEqual(rosters.skills.length, 30);
 
 // every roster lists as many names as its header declares
 for (const key of ['contexts', 'schemas', 'profiles', 'manifests', 'scripts', 'hooks']) {

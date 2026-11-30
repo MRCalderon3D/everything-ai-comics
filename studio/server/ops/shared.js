@@ -65,10 +65,10 @@ function matching(params, name, pattern, { required = true, what = 'an ID' } = {
 }
 
 /** A list of upload ids that exist in the project, of the given kind. */
-function uploadIds(params, name, project, kind) {
+function uploadIds(params, name, project, kind, max = 12) {
   const value = params[name];
   if (value === undefined || value === null) return [];
-  if (!Array.isArray(value) || value.length > 12) throw bad(`"${name}" must be a list of at most 12 upload ids.`);
+  if (!Array.isArray(value) || value.length > max) throw bad(`"${name}" must be a list of at most ${max} upload ids.`);
   for (const id of value) {
     const entry = typeof id === 'string' ? project.upload(id) : null;
     if (!entry) throw bad(`"${name}" names an upload that does not exist: ${String(id).slice(0, 60)}.`);
@@ -309,9 +309,29 @@ function relOf(root, file) {
   return toPosix(path.relative(root, file));
 }
 
+/**
+ * The manual provider (or `base`) with a generate() that returns an image
+ * the person supplied: the image goes through the same naming, record and
+ * registry as a drawn one, and its record says a person supplied it.
+ */
+function uploadProvider(buffer, format, uploadName, lang, base) {
+  const manual = base || S.providers.loadImageProvider('manual');
+  const common = require(path.join(S.ROOT, 'providers', 'lib', 'common.js'));
+  return Object.assign({}, manual, {
+    async generate(requestSpec) {
+      const record = common.makeRecord(requestSpec, { status: 'pending' });
+      common.markSucceeded(record, i18n.t(lang, 'record.supplied.summary', { name: uploadName }), [`inline image 1 (${format})`]);
+      record._media = [{ data_base64: buffer.toString('base64'), format }];
+      record.notes = i18n.t(lang, 'record.supplied.notes');
+      return record;
+    },
+  });
+}
+
 module.exports = {
   ISSUE_RE, PAGE_RE, PANEL_RE, ENTITY_RE, CHAR_RE, RENDER_RE,
   bad, str, int, bool, matching, uploadIds, requireIssue, requirePage,
   registerAsset, nextReferenceId, fileReferenceUploads, lookState,
   renderReviewRepair, rethrowIfFatal, requireDrawTool, fatalDrawError, relOf,
+  uploadProvider,
 };

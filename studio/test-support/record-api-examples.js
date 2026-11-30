@@ -479,6 +479,22 @@ async function record() {
     await m.close();
   }
 
+  // --- importing a finished comic ---------------------------------------------------------------------
+  const k = await start();
+  homes.push(k.home);
+  try {
+    const r = await k.api('POST', '/api/projects', { title: 'Finished Story' });
+    const id = r.body.project.id;
+    const { buildPdf } = require('../../scripts/lib/pdf');
+    const pages = [1, 2].map((n) => placeholder({ width: 400, height: 600, label: `P${n}`, version: 1 }));
+    const upload = await k.upload(id, 'issue-1.pdf', buildPdf(pages.map((data) => ({ data }))), 'application/pdf');
+    cap('upload-comic', upload);
+    const job = done(await k.runOp(id, 'comic.import', { issues: [{ files: [upload.id] }], notes: 'Two friends cross the city at night.' }), 'comic.import');
+    cap('op.comic.import', jobExample(job), { maxArray: 4 });
+  } finally {
+    await k.close();
+  }
+
   // --- guide mode, the drawing tool out of quota, a page drawn panel by panel ----------------------------------
   const os = require('os');
   const quotaFile = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'studio-record-quota-')), '.fake-quota');

@@ -75,6 +75,12 @@
       "category": "visual"
     },
     {
+      "name": "comic-import",
+      "file": "skills/comic-import/SKILL.md",
+      "description": "Read a finished comic's pages and write down what they show as canon, page plans and ledger, without adding to them.",
+      "category": "production"
+    },
+    {
       "name": "scene-blocking",
       "file": "skills/scene-blocking/SKILL.md",
       "description": "Stage each scene on the location map: positions, movement paths, eyelines, travel and threat directions.",

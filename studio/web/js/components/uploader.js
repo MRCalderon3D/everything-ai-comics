@@ -7,9 +7,12 @@ import { api, errorText } from '/js/api.js';
 
 const IMAGE_TYPES = '.png,.jpg,.jpeg,.webp';
 const TEXT_TYPES = '.txt,.md,.fountain';
+const COMIC_TYPES = '.pdf,.cbz,.zip,.png,.jpg,.jpeg,.webp';
+const ACCEPT = { image: IMAGE_TYPES, text: TEXT_TYPES, comic: COMIC_TYPES };
 
 /**
- * uploader(ctx, { kind: 'image' | 'text', multiple, label, hint, key })
+ * uploader(ctx, { kind: 'image' | 'text' | 'comic', multiple, label, hint, key })
+ *   comic: a PDF, a CBZ or ZIP, or page images, for an import
  *   -> { el, ids(), clear(), count() }
  * The list of staged files survives a refresh of the screen.
  */
@@ -19,11 +22,11 @@ export function uploader(ctx, { kind = 'image', multiple = true, label, hint, ke
   const id = nextId('up');
   const listEl = h('ul', { class: 'upload-list' });
   const problem = h('p', { class: 'hint bad', role: 'alert', hidden: true });
-  const input = h('input', { id, type: 'file', accept: kind === 'image' ? IMAGE_TYPES : TEXT_TYPES, multiple: !!multiple, class: 'sr-only' });
+  const input = h('input', { id, type: 'file', accept: ACCEPT[kind] || TEXT_TYPES, multiple: !!multiple, class: 'sr-only' });
   const zone = h('label', { for: id, class: 'dropzone' },
     icon('upload'),
-    h('span', null, label || (kind === 'image' ? t('upload.pick_images') : t('upload.pick_text'))),
-    h('span', { class: 'small faint' }, kind === 'image' ? t('upload.image_limits') : t('upload.text_limits')));
+    h('span', null, label || t(`upload.pick_${kind === 'image' ? 'images' : kind === 'comic' ? 'comic' : 'text'}`)),
+    h('span', { class: 'small faint' }, t(`upload.${kind === 'image' ? 'image' : kind === 'comic' ? 'comic' : 'text'}_limits`)));
 
   const paint = () => {
     mount(listEl, items.map((item, index) => h('li', { class: 'upload-item' },

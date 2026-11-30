@@ -76,6 +76,7 @@ export function view(ctx, { issue, page }) {
   }
   const name = pageName(page.id);
   const overruledCount = issue.pages.filter((p) => p.overruled).length;
+  const importedCount = issue.pages.filter((p) => p.imported).length;
   const notesCount = typeof issue.counts.with_notes === 'number'
     ? issue.counts.with_notes
     : issue.pages.filter((p) => !p.overruled && outcomeOf(p) === 'notes').length;
@@ -149,8 +150,9 @@ export function view(ctx, { issue, page }) {
   return h('div', { class: 'screen' },
     screenHead({
       title: t('screen.check'),
-      lede: t('check.lede_counts', { passed: issue.counts.passed - overruledCount - notesCount, notes: notesCount, flagged: issue.counts.flagged, drawn: issue.counts.rendered })
-        + (overruledCount ? ` ${tn('pages.lede_overruled', overruledCount)}` : '') + ` ${t('check.lede_tail')}`,
+      lede: t('check.lede_counts', { passed: issue.counts.passed - overruledCount - importedCount - notesCount, notes: notesCount, flagged: issue.counts.flagged, drawn: issue.counts.rendered })
+        + (overruledCount ? ` ${tn('pages.lede_overruled', overruledCount)}` : '')
+        + (importedCount ? ` ${tn('pages.lede_imported', importedCount)}` : '') + ` ${t('check.lede_tail')}`,
       actions: [cleanupButton(ctx, `check:${issue.id}`)],
     }),
     pageStrip(ctx, issue, page.id, 'check'),

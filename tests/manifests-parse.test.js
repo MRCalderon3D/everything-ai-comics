@@ -32,7 +32,7 @@ const agentNames = agents.map((a) => a.name);
 // commands.json
 const commands = manifests['commands.json'].commands;
 assert.strictEqual(manifests['commands.json'].version, 1);
-assert.strictEqual(commands.length, 27, `expected 27 commands, got ${commands.length}`);
+assert.strictEqual(commands.length, 28, `expected 28 commands, got ${commands.length}`);
 for (const c of commands) {
   assert.ok(c.name && c.file && c.description, `command entry incomplete: ${c.name}`);
   assert.strictEqual(c.file, `commands/${c.name}.md`);
@@ -63,7 +63,7 @@ assert.deepStrictEqual(buildEdition.skills, ['edition-assembly']);
 // skills.json
 const skills = manifests['skills.json'].skills;
 assert.strictEqual(manifests['skills.json'].version, 1);
-assert.strictEqual(skills.length, 29, `expected 29 skills, got ${skills.length}`);
+assert.strictEqual(skills.length, 30, `expected 30 skills, got ${skills.length}`);
 const categories = ['story', 'visual', 'production', 'generation', 'post'];
 for (const s of skills) {
   assert.ok(s.name && s.file && s.description, `skill entry incomplete: ${s.name}`);

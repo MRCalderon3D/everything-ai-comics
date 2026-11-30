@@ -1,0 +1,25 @@
+TASK
+Write the scenes of issue {{issue}} from its finished pages: issue.yaml and one scene file per scene, with beats and page IDs.
+
+COMMAND FILES TO FOLLOW, IN THIS ORDER
+- commands/import-comic.md, step 5
+- commands/issue-breakdown.md
+- skills/comic-import/SKILL.md
+
+THE PAGES OF {{issue}}
+Open every one of them (they are images) before you write anything. Each line gives the page ID the page has in this project.
+{{pages}}
+{{#if notes}}
+WHAT THE PERSON SAYS ABOUT THE COMIC
+<<<
+{{notes}}
+>>>
+{{/if}}{{#if opens_from_file}}This issue continues the series: it opens from where {{previous_issue}} ended. Read {{opens_from_file}} first.
+{{/if}}
+INSTRUCTIONS FOR THIS RUN
+- Write every file yourself with the Write and Edit tools, one file at a time. Do not write helper scripts or generators: the only commands this run may execute are the scaffold's own scripts, called from the working directory exactly as written here (node scripts/check-continuity.js ..., node scripts/validate-workspace.js ...).
+- The scenes and beats are what the pages show. Add nothing.
+- Write issues/{{issue}}/issue.yaml (title and summary from the series plan, page_count {{page_count}}, status published) and the scene files under issues/{{issue}}/scenes/. Every page from {{first_page}} to {{last_page}} belongs to exactly one beat.
+- Use the characters, places and props that exist under characters/, locations/ and props/. When a scene happens in a place that has no file yet, write the location and its map with commands/location-bible.md, and list it in data.locations.
+{{#if opens_from}}- Keep opens_from in issues/{{issue}}/issue.yaml as it is ({{opens_from}}).
+{{/if}}- Do not write page files in this run.

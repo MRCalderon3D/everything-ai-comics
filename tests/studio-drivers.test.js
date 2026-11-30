@@ -45,7 +45,7 @@ async function main() {
     '--json-schema', JSON.stringify(schema),
     '--setting-sources', 'project', '--strict-mcp-config',
     '--permission-mode', 'acceptEdits',
-    '--allowedTools', 'Read,Write,Edit,Glob,Grep,Bash(node scripts/*)',
+    '--allowedTools', `Read,Write,Edit,Glob,Grep,Bash(node scripts/*),Bash(node ${path.join(__dirname, '..').split(path.sep).join('/')}/scripts/*)`,
     '--add-dir', PROJECT,
     '--model', 'sonnet',
   ]);

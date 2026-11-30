@@ -68,7 +68,22 @@ export function view(ctx, { choices }) {
     rating: opt('rating', 'rating', choices.rating, 'teen'),
   } : null;
 
+  const start = choiceCards(t('new.field_start'), nextId('start'), [
+    { value: 'idea', label: t('new.start_idea'), hint: t('new.start_idea_hint') },
+    { value: 'import', label: t('new.start_import'), hint: t('new.start_import_hint') },
+  ], ctx.ui.start || 'idea', (value) => {
+    ctx.ui.start = value;
+    showFor(value);
+  });
+  const promise = h('p', { class: 'new-promise' }, icon('pen'), h('span', null, t('new.what_happens')));
   const guided = checkField({ label: t('new.guide'), hint: t('new.guide_hint'), checked: true, draft: ctx.draft('guide') });
+
+  // An import writes the story and the pages from the comic: what it is about, the page
+  // budget and the guide do not apply.
+  function showFor(value) {
+    for (const field of [about, pages, guided]) field.el.hidden = value === 'import';
+    promise.hidden = value === 'import';
+  }
 
   const create = async () => {
     problem.replaceChildren();
@@ -90,17 +105,21 @@ export function view(ctx, { choices }) {
     try {
       const res = await api.createProject({
         title: name,
-        description: description || undefined,
+        description: start.value === 'import' ? undefined : (description || undefined),
         format: format.value,
         language: language.value,
         pages: count,
         interface_language: getLang(),
         options: Object.keys(options).length ? options : undefined,
-        guide: guided.value ? true : undefined,
+        guide: guided.value && start.value !== 'import' ? true : undefined,
       });
       title.clear();
       about.clear();
       pages.clear();
+      if (start.value === 'import') {
+        ctx.navigate(`/p/${encodeURIComponent(res.project.id)}/import`);
+        return;
+      }
       // In guide mode the conversation opens on the project's home with the guide's first question.
       if (res.guide) openDockSoon();
       ctx.navigate(`/p/${encodeURIComponent(res.project.id)}${res.guide ? '' : '/story'}`);
@@ -115,14 +134,15 @@ export function view(ctx, { choices }) {
     return h('div', { class: 'stack-s' }, h('p', { class: 'hint' }, t('new.more_hint')), box);
   }) : null;
 
+  showFor(start.value);
   return h('div', { class: 'screen narrow' },
     screenHead({ title: t('new.title'), lede: t('new.lede'), back: { href: '/', label: t('nav.projects') } }),
     h('form', { class: 'new-form', onsubmit: (e) => e.preventDefault(), noValidate: true },
-      title.el, about.el, format.el,
+      title.el, start.el, about.el, format.el,
       h('div', { class: 'field-pair' }, language.el, pages.el),
       moreBox,
       guided.el,
-      h('p', { class: 'new-promise' }, icon('pen'), h('span', null, t('new.what_happens'))),
+      promise,
       problem,
       h('div', { class: 'row' },
         actionButton(t('new.create'), create, { kind: 'primary', large: true }),

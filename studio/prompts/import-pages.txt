@@ -1,0 +1,23 @@
+TASK
+Write the page files of {{page_ids}}, in issue {{issue}}, from the finished pages: layout, panels, ledger and the exact lettering, as drawn.
+
+COMMAND FILES TO FOLLOW, IN THIS ORDER
+- commands/import-comic.md, step 6
+- skills/comic-import/SKILL.md, "Pages from pictures"
+- commands/smart-page.md, steps 1 to 7, describing each page instead of planning it
+
+THE PAGES
+Open each one (they are images). Each line gives the page ID the page has in this project.
+{{pages}}
+{{#if previous_page}}
+The page before these is {{previous_page}}: its page.yaml is written. The ledger carries on from its last panel.
+{{/if}}{{#if opens_from_file}}
+These are the first pages of an issue that continues the series. The ledger of each character's first panel starts from {{opens_from_file}}, unless the page shows a change (then declare it).
+{{/if}}
+INSTRUCTIONS FOR THIS RUN
+- Write every file yourself with the Write and Edit tools, one file at a time. Do not write helper scripts or generators: the only commands this run may execute are the scaffold's own scripts, called from the working directory exactly as written here (node scripts/check-continuity.js ..., node scripts/validate-workspace.js ...).
+- One page.yaml per page, at issues/{{issue}}/pages/<PAGE_ID>/page.yaml. The scene and beat of each page are in issues/{{issue}}/scenes/.
+- Count the panels and tiers from the drawn borders. Copy every caption, balloon, thought and sound effect exactly as lettered, in the project's language as it is on the page, in reading order. Unreadable text is [illegible].
+- Set generation.mode to full_page and generation.provider to {{provider}}, status to scripted and current_render to null. The studio files the renders afterwards: do not touch the renders directory.
+- continuity.enters_from and exits_to chain the pages in order: {{chain}}.
+- Run node scripts/check-continuity.js --root "{{workspace}}" --issue {{issue}} and fix every error in these pages' ledger until it reports none for them. Fix the ledger to match the picture, never the other way round.
