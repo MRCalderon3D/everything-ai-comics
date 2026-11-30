@@ -435,6 +435,17 @@ function testRepair() {
     assert.ok(whole.prompt.includes('Whole page. Failed check: page structure.'));
     assert.ok(section(whole.prompt, 'PLANNED CONTENT OF THE CHANGED PANELS').includes('Panel 1 of 4.'));
 
+    // Every character is in the change and the cast fills the budget: the
+    // look master gives its slot to the edit target, which is drawn in that look.
+    const native = require('../providers/image/harness-native');
+    const three = Object.assign({}, native, { capabilities: Object.assign({}, native.capabilities, { referenceImages: 3 }) });
+    const tight = compile(root, fx.PAGE_2, { repairReview: pageLevel, provider: three, plan: writePlan(root, fx.PAGE_2) });
+    assert.deepStrictEqual(tight.pkg.references.map((r) => r.asset_id), ['CHAR_MARA_TURN_MASTER_V01', 'CHAR_OSKAR_TURN_MASTER_V01']);
+    assert.ok(tight.warnings.some((w) => /^LOOK_NOIR_INK_MASTER_V01 \(style\) not attached: .*the edit target already shows the drawing style/.test(w)),
+      tight.warnings.join(' | '));
+    assert.ok(!section(tight.pkg.prompt, 'REFERENCE IMAGES').includes('drawing style only'));
+    writePlan(root, fx.PAGE_2);
+
     // Nothing open: nothing to repair.
     const clean = JSON.parse(JSON.stringify(review));
     clean.findings.forEach((f) => { f.status = 'fixed'; });

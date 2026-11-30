@@ -810,6 +810,14 @@ function resolveReferences(root, plan, options) {
         if (!entries[i].relevant && entries[i].role !== 'style') { index = i; break; }
       }
     }
+    // Last, in a repair: the look master. The edit target is a page already
+    // drawn in that look, so the style travels with it; the identity sheets
+    // of the characters the change touches do not.
+    let why = '';
+    if (index === -1 && repair) {
+      index = entries.findIndex((e) => e.role === 'style');
+      if (index !== -1) why = ': the edit target already shows the drawing style';
+    }
     if (index === -1) {
       throw pipelineError('budget_exceeded',
         `${entries.length} required reference image(s)${repair ? ' plus the edit target' : ''} do not fit ${providerId}` +
@@ -819,7 +827,7 @@ function resolveReferences(root, plan, options) {
           : `Rebuild the reference plan for ${providerId} (build-reference-plan.js --provider ${providerId}), or use a provider with a larger budget.`));
     }
     const [dropped] = entries.splice(index, 1);
-    warnings.push(`${dropped.asset_id} (${dropped.role}) not attached: ${providerId} takes ${options.totalCapacity} image(s)${repair ? ', one of them the edit target' : ''}`);
+    warnings.push(`${dropped.asset_id} (${dropped.role}) not attached: ${providerId} takes ${options.totalCapacity} image(s)${repair ? ', one of them the edit target' : ''}${why}`);
   }
   return entries;
 }

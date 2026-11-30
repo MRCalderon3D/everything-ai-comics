@@ -24,6 +24,13 @@
   sent again while the same request is still open (after a run that failed)
   is reused by `addUserRequest`, so the touch-up does not carry it twice.
 
+- Repairs of a page with a full cast: the edit target takes one image slot,
+  so a page whose look master and identity sheets filled the provider's
+  budget could not be touched up at all (`budget_exceeded`, four characters
+  on `codex-cli`). The repair now leaves out the look master as a last
+  resort, since the edit target is already drawn in that look, and says so
+  in a warning. `rules/image/reference-roles.md` records the exception.
+
 - Web studio, the picture of a character, place or prop: it was the last
   approved master by file name, so approving a wardrobe or expressions sheet
   replaced the turnaround on the Characters screen. It is now chosen by

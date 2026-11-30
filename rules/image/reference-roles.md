@@ -122,8 +122,11 @@ Every entry of a reference plan carries one `role`:
   spatial continuity, wardrobe, prop consistency, composition.
 - The look master and the identity sheet of any character with a visible
   face are never dropped. If the `critical` entries alone exceed the budget,
-  the page is not generated as planned. Change the plan in one of these
-  ways:
+  the page is not generated as planned. One exception: in a repair, when
+  the edit target and every identity sheet the change needs do not fit
+  together, the look master is left out. The edit target is a page already
+  drawn in that look, so the style travels with it, and the compile warns.
+  Otherwise, change the plan in one of these ways:
   - switch the page to `generation.mode: per_panel`, so each request needs
     only the characters of one panel;
   - build and approve a combined sheet (a cast lineup) as a new registered
