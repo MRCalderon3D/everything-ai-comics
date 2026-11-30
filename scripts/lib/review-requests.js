@@ -238,6 +238,8 @@ function withdrawStatus(root, owner, renderId) {
  * @returns {{reviewFile: string, finding: object, created: boolean, verdict: 'flagged',
  *   statusChange: {file: string, from: string, to: string}|null}}
  *   `reviewFile` is absolute. `created` is true when the render had no review.
+ *   The same request still open (same text, panel, area and check) is
+ *   returned as it is instead of being recorded a second time.
  *   `statusChange` reports a page that fell back to `rendered` (or a cover to
  *   `draft`) because its current render is flagged again.
  * @throws an Error with `code` on a bad argument or a render that is not on disk.
@@ -291,6 +293,15 @@ function addUserRequest(options = {}) {
   // Schema problems the file already had are not this call's to refuse over.
   const knownErrors = created ? [] : validateDoc('visual-review', review).errors;
   if (!Array.isArray(review.findings)) review.findings = [];
+
+  // The same request still open (sent again after a run that failed) is
+  // reused, so the touch-up does not carry it twice.
+  const same = review.findings.find((f) => f && f.source === USER_REQUEST && f.status === 'open' &&
+    f.repair === text && (f.panel || null) === (panel || null) && (f.check || null) === (check || null) &&
+    JSON.stringify(f.region || null) === JSON.stringify(region || null));
+  if (same) {
+    return { reviewFile, finding: same, created: false, verdict: review.verdict, statusChange: withdrawStatus(root, owner, renderId) };
+  }
 
   const where = panel ? 'panel' : region ? 'marked area' : (owner.kind === 'cover' ? 'cover' : 'page');
   const finding = { id: nextFindingId(review.findings), panel, source: USER_REQUEST };

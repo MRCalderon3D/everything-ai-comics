@@ -132,6 +132,14 @@ async function testRequestOnReviewedRender() {
   assert.strictEqual(second.statusChange, null, 'the page already fell back');
   assert.deepStrictEqual(await errorCodes(root), []);
 
+  // The same request sent again (after a run that failed) is not recorded twice.
+  const reviewText = read(root, REVIEW_2);
+  const resent = requests.addUserRequest({
+    root, render: 'PG_001_002_V02', text: 'The caption should read  "Too late." ', check: 'lettering', now: NOW,
+  });
+  assert.deepStrictEqual([resent.finding.id, resent.created], ['F03', false]);
+  assert.strictEqual(read(root, REVIEW_2), reviewText, 'the review file is left as it was');
+
   // The repair picks both requests up.
   const flagged = readYaml(root, REVIEW_2);
   const selected = selectFindings(flagged);

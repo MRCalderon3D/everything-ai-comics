@@ -267,6 +267,9 @@ function blockerOf(code, detail, pageId) {
 function compilePage(root, pageId, provider, options = {}) {
   const page = S.ws.loadPage(root, pageId);
   if (!page) throw new OpError('page_missing', `${pageId} has no page.yaml.`);
+  // A page that was never compiled here (an imported page, a page the person
+  // supplied) has no reference plan yet: build it before the first package.
+  if (!fs.existsSync(path.join(S.ws.pageDir(root, pageId), 'reference-plan.yaml'))) buildPlan(root, pageId, provider);
   let result;
   try {
     result = S.compilePage(root, page, {
