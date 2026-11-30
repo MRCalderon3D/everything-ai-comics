@@ -1936,8 +1936,11 @@ Asset fields, used for looks, characters, locations and props:
 
 ### `GET /api/projects/:id/characters`
 
-The cast. `image` is the approved master, else the newest candidate, else an
-uploaded reference. `has_master` means an approved sheet exists.
+The cast. `image` is an approved master, chosen by sheet: the turnaround
+(front, side and back) first, then the full character sheet, then any other
+approved sheet; with none approved, the newest candidate, else an uploaded
+reference. Places and props show their plate or sheet first the same way.
+`has_master` means an approved sheet exists.
 `has_identity` means pages can be drawn: the character has an approved
 drawn sheet. An uploaded photo does not count, since it is only a likeness
 source for the first sheet. `identity` says where the character stands in

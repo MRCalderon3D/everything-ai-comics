@@ -111,6 +111,10 @@ async function main() {
     assert.deepStrictEqual(wardrobeGroup.masters.map((m) => m.base).sort(), ['CHAR_LIA_WARD_ARMOR', 'CHAR_LIA_WARD_GYM']);
     const wet = wardrobeGroup.candidates.find((c) => c.id === wetCandidate);
     assert.strictEqual(wet.base, 'CHAR_LIA_WARD_GYM_WET', 'a candidate names its own sheet, so approving it replaces no other outfit');
+    // The character's picture stays the turnaround (front, side, back), whatever was approved after it.
+    assert.ok(r.body.image.path.endsWith('CHAR_LIA_TURN_MASTER_V01.png'), `character image: ${r.body.image.path}`);
+    r = await s.api('GET', `${P}/characters`);
+    assert.ok(r.body.characters.find((c) => c.id === 'CHAR_LIA').image.path.endsWith('CHAR_LIA_TURN_MASTER_V01.png'), 'the list shows the turnaround too');
 
     // --- 4. the full character sheet ---------------------------------------------------------
     r = await s.api('GET', `${P}/characters/CHAR_LIA`);

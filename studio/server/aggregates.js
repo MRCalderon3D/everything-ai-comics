@@ -140,9 +140,21 @@ function entityAssets(project, entityId) {
 }
 
 /** The image that stands for an entity in a list: its approved master, else its newest candidate, else a reference. */
+// The sheet that stands for an entity, best first: a character's turnaround (front, side, back),
+// then its full sheet, which carries the turnaround too; a place's plate; a prop's sheet.
+// Expressions, wardrobe and details come after, whatever was approved last.
+const THUMB_ORDER = ['turnaround', 'model', 'plate', 'prop', 'look'];
+
+function thumbRank(asset) {
+  const i = THUMB_ORDER.indexOf(asset.sheet);
+  return i === -1 ? THUMB_ORDER.length : i;
+}
+
 function entityThumb(assets) {
-  const approved = assets.masters.filter((m) => m.status === 'approved');
-  const pick = approved[approved.length - 1] || assets.candidates[assets.candidates.length - 1] || assets.references[0] || null;
+  // Files come sorted by name, so "the last approved" was the last by name: a wardrobe sheet beat the turnaround.
+  const approved = assets.masters.filter((m) => m.status === 'approved')
+    .sort((a, b) => thumbRank(a) - thumbRank(b) || b.version - a.version);
+  const pick = approved[0] || assets.candidates[assets.candidates.length - 1] || assets.references[0] || null;
   return pick ? pick.image : null;
 }
 

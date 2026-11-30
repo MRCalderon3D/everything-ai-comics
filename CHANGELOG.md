@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Web studio, the picture of a character, place or prop: it was the last
+  approved master by file name, so approving a wardrobe or expressions sheet
+  replaced the turnaround on the Characters screen. It is now chosen by
+  sheet: the turnaround first, then the full character sheet, then any other
+  approved sheet (a place's plate and a prop's sheet first).
 - Web studio, character sheets: a character with several approved wardrobe
   sheets (one per outfit) showed only the last one by name; the others
   vanished from the screen, though they stayed approved and in use. Every
