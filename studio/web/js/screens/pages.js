@@ -274,7 +274,6 @@ export function view(ctx, data) {
     jobsFor((j) => j.op === 'pages.plan' || j.op === 'pages.generate'),
     addedPanel(ctx, data),
     plannedAssumptions(ctx, data),
-    issueBar(ctx, data.id),
     panel(pages.length ? t('pages.more_title') : t('pages.first_title'), planForm(ctx, data)),
     panel(t('mech.title'), data.planning ? planningBox(ctx, data.planning) : mechanicalBox(data.mechanical)),
     disclosure(ctx, 'issue-file', t('pages.advanced_issue'), () => docEditor(ctx, data.issue, { key: 'issue', title: t('pages.issue_file') })));
@@ -305,5 +304,6 @@ export function view(ctx, data) {
         : t('pages.lede_empty', { budget: counts.planned_budget || 0 }),
       actions: pages.length ? [cleanupButton(ctx, `pages:${data.id}`)] : null,
     }),
+    issueBar(ctx, data.id),
     bench(ctx, { text, images, chat: { key: data.chat_key, examples: [t('pages.example_1'), t('pages.example_2')] } }));
 }
