@@ -566,8 +566,8 @@ What each screen asks of the person:
 
 Both languages (English and Spanish) have the same keys in
 `web/js/i18n/en.js` and `es.js`; the text the server writes arrives in the
-interface language and is shown as it comes. Light and dark themes follow
-the system unless the person picks one.
+interface language and is shown as it comes. The studio opens in the dark
+theme; Settings switches to the light one or to whatever the system uses.
 
 ### 3D and motion
 

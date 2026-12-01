@@ -394,6 +394,9 @@ function checkThemesAndMotion() {
   const css = cssFiles.map(read).join('\n');
   assert.ok(/prefers-color-scheme:\s*dark/.test(css), 'no dark theme for a system set to dark');
   assert.ok(/\[data-theme="dark"\]/.test(css) && /\[data-theme="light"\]/.test(css), 'no way to force a theme');
+  // Dark by default: the page is painted dark before the scripts run, and the store falls back to dark.
+  assert.ok(/<html[^>]*data-theme="dark"/.test(read(path.join(WEB, 'index.html'))), 'index.html does not start in the dark theme');
+  assert.ok(/DEFAULT_THEME\s*=\s*'dark'/.test(read(path.join(WEB, 'js', 'store.js'))), 'the theme does not default to dark');
   assert.ok(/prefers-reduced-motion:\s*reduce/.test(css), 'reduced motion is not respected');
   assert.ok(/:focus-visible/.test(css), 'no visible focus style');
 }

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Web studio: the interface opens in the dark theme. Settings still offers
+  the light theme and "Follow the system", and a choice already saved in
+  the browser is kept.
+
 - Import a finished comic: `/import-comic` (with the `comic-import` skill)
   and, in the web studio, "From a finished comic" on the New project screen
   or "Import a comic you already made" on the Pages screen (`comic.import`).

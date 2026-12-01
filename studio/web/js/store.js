@@ -347,17 +347,21 @@ export async function changeLanguage(lang) {
 // --- theme ------------------------------------------------------------------
 
 const THEME_KEY = 'studio.theme';
+const THEMES = ['dark', 'light', 'auto'];
+// Dark until the person picks another theme: the art is judged on the lightbox first.
+const DEFAULT_THEME = 'dark';
 
 export function getTheme() {
   let stored = null;
   try { stored = localStorage.getItem(THEME_KEY); } catch (err) { /* storage is off */ }
-  return ['light', 'dark'].includes(stored) ? stored : 'auto';
+  return THEMES.includes(stored) ? stored : DEFAULT_THEME;
 }
 
 export function setTheme(theme) {
+  const next = THEMES.includes(theme) ? theme : DEFAULT_THEME;
   try {
-    if (theme === 'auto') localStorage.removeItem(THEME_KEY);
-    else localStorage.setItem(THEME_KEY, theme);
+    if (next === DEFAULT_THEME) localStorage.removeItem(THEME_KEY);
+    else localStorage.setItem(THEME_KEY, next);
   } catch (err) { /* storage is off */ }
   applyTheme();
 }

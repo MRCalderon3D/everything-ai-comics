@@ -37,9 +37,9 @@ function interfacePanel(ctx) {
   const theme = radioField({
     legend: t('settings.theme'), value: getTheme(),
     options: [
-      { value: 'auto', label: t('theme.auto'), hint: t('theme.auto_hint') },
-      { value: 'light', label: t('theme.light') },
       { value: 'dark', label: t('theme.dark') },
+      { value: 'light', label: t('theme.light') },
+      { value: 'auto', label: t('theme.auto'), hint: t('theme.auto_hint') },
     ],
     onchange: (value) => setTheme(value),
   });
