@@ -493,7 +493,7 @@ line.
 `FAL_KEY`, `REPLICATE_API_TOKEN`, `COMFYUI_HOST`, `GOOGLE_API_KEY` (Gemini).
 Document in README; never commit values.
 
-The `codex-cli` provider reads three optional settings. None is a secret and
+The `codex-cli` provider reads four optional settings. None is a secret and
 none is required, so its `env` list stays empty:
 
 - `CODEX_BIN`: path of the `codex` executable when it is not on `PATH`. Tests
@@ -503,6 +503,11 @@ none is required, so its `env` list stays empty:
   failed.
 - `CODEX_IMAGE_MODEL`: model for the Codex session, passed as `-m`. Without
   it Codex uses its own default, unless the prompt package pins a model.
+- `CODEX_HOME`: Codex's own folder, default `~/.codex`. Codex copies the
+  image to the requested path with a shell command, and where its sandbox
+  cannot start (a Linux host that restricts unprivileged user namespaces)
+  that copy never runs. The provider then takes the image the run saved under
+  `generated_images/<thread id>/` there, and says so in the record's notes.
 
 ## Cross-cutting policies (mirrored in rules/)
 

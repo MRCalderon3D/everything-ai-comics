@@ -29,7 +29,7 @@ const EXAMPLE = path.join(ROOT, 'examples', 'the-night-ferry');
 const STUB = path.join(__dirname, 'fixtures', 'codex-stub', 'codex-stub.js');
 const IS_WIN = process.platform === 'win32';
 const ENV_KEYS = ['CODEX_BIN', 'CODEX_IMAGE_TIMEOUT_MS', 'CODEX_IMAGE_MODEL', 'CODEX_STUB_MODE', 'CODEX_STUB_LOG',
-  'CODEX_STUB_SIZE', 'CODEX_STUB_MODEL', 'CODEX_STUB_COUNT', 'CODEX_STUB_REF_MODE', 'CODEX_STUB_MARKER'];
+  'CODEX_STUB_SIZE', 'CODEX_STUB_MODEL', 'CODEX_STUB_COUNT', 'CODEX_STUB_REF_MODE', 'CODEX_STUB_MARKER', 'CODEX_HOME'];
 const quiet = () => {};
 const temps = [];
 
@@ -448,6 +448,24 @@ async function testProvider() {
     const record = await provider.generate(pageSpec(root), { dryRun: false, outDir, root });
     assert.strictEqual(record.status, 'succeeded');
     assert.ok(/exited with code 2 after saving the image/.test(record.notes));
+  });
+
+  // The sandbox could not run the copy: the image is taken from Codex's own
+  // folder, and only one written during this run.
+  const codexHome = tempDir('eac-codex-home-');
+  await withEnv({ CODEX_STUB_MODE: 'sandboxed', CODEX_HOME: codexHome }, async () => {
+    const record = await provider.generate(pageSpec(root), { dryRun: false, outDir, root });
+    assert.strictEqual(record.status, 'succeeded', record.response.error);
+    assert.ok(/did not copy the image to the requested path/.test(record.notes), record.notes);
+    assert.strictEqual(record._media[0].format, 'png');
+    assert.deepStrictEqual(leftovers(outDir), []);
+  });
+  const stale = path.join(codexHome, 'generated_images', 'stub-thread-0001', 'exec-stub.png');
+  const past = new Date(Date.now() - 60000);
+  fs.utimesSync(stale, past, past);
+  await withEnv({ CODEX_STUB_MODE: 'nofile', CODEX_HOME: codexHome }, async () => {
+    const record = await provider.generate(pageSpec(root), { dryRun: false, outDir, root });
+    assert.strictEqual(record.status, 'failed', 'an image from an earlier run is not taken');
   });
 
   // A size that is not the requested ratio is said.

@@ -59,7 +59,7 @@ or `node studio/server/index.js`. It prints its address
 | `STUDIO_FAKE_AI=1` | Fake mode. |
 | `STUDIO_AI_TIMEOUT_MS` | Limit for one AI call. Default 1800000 (30 minutes). |
 | `CLAUDE_BIN`, `CODEX_BIN` | Path of each tool when it is not on `PATH`. |
-| `CODEX_IMAGE_TIMEOUT_MS`, `CODEX_IMAGE_MODEL` | Read by the scaffold's `codex-cli` provider when it draws. |
+| `CODEX_IMAGE_TIMEOUT_MS`, `CODEX_IMAGE_MODEL`, `CODEX_HOME` | Read by the scaffold's `codex-cli` provider when it draws. |
 
 ## Where projects live
 

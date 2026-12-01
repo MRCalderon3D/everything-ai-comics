@@ -10,6 +10,10 @@
  *   exit-after    save a PNG, exit 2 (the image exists, the exit code is odd)
  *   fail          exit 3 without saving anything
  *   nofile        exit 0 without saving anything
+ *   sandboxed     what Codex did on a host where its sandbox cannot start:
+ *                 the image tool saves the PNG under
+ *                 $CODEX_HOME/generated_images/<thread id>/, the copy to
+ *                 the requested path never runs, exit 0
  *   notimage      save a text file at the path, exit 0
  *   quota         what Codex did in a real run when its image tool hit its
  *                 usage limit: an error item, then a final JSON whose notes
@@ -109,6 +113,16 @@ async function main() {
   }
   if (mode === 'nofile') {
     say('I could not generate the image.');
+    emit({ type: 'turn.completed', usage: { input_tokens: 10, output_tokens: 5 } });
+    process.exit(0);
+  }
+  if (mode === 'sandboxed') {
+    const dir = path.join(process.env.CODEX_HOME, 'generated_images', 'stub-thread-0001');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'exec-stub.png'), png.encode({ width: 20, height: 30, data: Buffer.alloc(20 * 30 * 3, 90), colorType: 'rgb' }));
+    emit({ type: 'item.completed', item: { id: 'item_0', type: 'image_generation' } });
+    say(JSON.stringify({ saved_path: null, width: 20, height: 30, reference_mode: 'referenced_image_paths', references_count: images.length, model: null,
+      notes: `The image tool saved the PNG to ${dir}, but the copy to the requested path failed: the sandbox could not start.` }));
     emit({ type: 'turn.completed', usage: { input_tokens: 10, output_tokens: 5 } });
     process.exit(0);
   }

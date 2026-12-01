@@ -269,7 +269,10 @@ array, and text a person wrote goes on stdin or in a file.
 (path of the executable, and the way tests inject a stub),
 `CODEX_IMAGE_TIMEOUT_MS` (limit for one image, default 900000), and
 `CODEX_IMAGE_MODEL` (passed as `-m`; without it a model pinned in the
-package is used, else Codex's default). `npm run doctor` says whether the
+package is used, else Codex's default). `CODEX_HOME` (default `~/.codex`)
+is where the provider looks for the image when Codex's sandbox could not
+copy it to the requested path: the image tool saves every image under
+`generated_images/<thread id>/` there. `npm run doctor` says whether the
 binary is found and prints its version. A missing binary is reported and
 does not fail the doctor.
 

@@ -553,10 +553,11 @@ without text and `letter-pages.js` sets the lettering on top from
 `lettering.yaml`, which costs nothing to redo. Choose the mode in
 `project.yaml` before the first page is rendered.
 
-`codex-cli` reads three optional settings from the environment, and none is
+`codex-cli` reads four optional settings from the environment, and none is
 a key: `CODEX_BIN` (path of the `codex` executable when it is not on `PATH`),
-`CODEX_IMAGE_TIMEOUT_MS` (limit for one image, default 900000), and
-`CODEX_IMAGE_MODEL` (model for the Codex session). A live run still needs
+`CODEX_IMAGE_TIMEOUT_MS` (limit for one image, default 900000),
+`CODEX_IMAGE_MODEL` (model for the Codex session), and `CODEX_HOME` (Codex's
+own folder, where the image is found when Codex's sandbox could not copy it). A live run still needs
 `--live` and `--yes`. `npm run doctor` reports whether `codex` is found.
 
 Capabilities and the provider interface are documented in

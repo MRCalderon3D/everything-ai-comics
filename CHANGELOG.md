@@ -31,6 +31,13 @@
   resort, since the edit target is already drawn in that look, and says so
   in a warning. `rules/image/reference-roles.md` records the exception.
 
+- `codex-cli` on a Linux host whose kernel restricts unprivileged user
+  namespaces (Ubuntu 24.04 by default): Codex's sandbox cannot start, so the
+  copy of the drawn image to the requested path never ran and every drawing
+  failed with "finished without saving the image". The provider now takes
+  the image the run saved under `$CODEX_HOME/generated_images/<thread id>/`
+  (only one written during the run) and notes it in the record.
+
 - Web studio, the picture of a character, place or prop: it was the last
   approved master by file name, so approving a wardrobe or expressions sheet
   replaced the turnaround on the Characters screen. It is now chosen by

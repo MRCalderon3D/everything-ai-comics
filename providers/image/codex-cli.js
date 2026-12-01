@@ -35,6 +35,9 @@
  *   CODEX_BIN               path of the codex executable, or of a stub
  *   CODEX_IMAGE_TIMEOUT_MS  limit for one image, default 900000 (15 minutes)
  *   CODEX_IMAGE_MODEL       model for the Codex session (`-m`)
+ *   CODEX_HOME              Codex's own folder, default ~/.codex: a run whose
+ *                           image never reached the requested path takes it
+ *                           from generated_images/<thread id>/ there
  *
  * What is recorded: the image model is `unreported` unless Codex names it in
  * its reply, the cost is null (the run is covered by the Codex plan, and no
@@ -55,6 +58,7 @@
 
 const crypto = require('crypto');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const {
   checkCapabilities, makeRecord, markSucceeded, markFailed, applyReported, baseMeta,
@@ -246,6 +250,34 @@ function removeQuietly(file) {
   } catch (err) { /* a leftover temporary file is not worth failing over */ }
 }
 
+/**
+ * The image Codex's image tool saved in its own folder during this run,
+ * when it never reached the requested path: Codex copies it there with a
+ * shell command, and where its sandbox cannot start (a Linux host that
+ * restricts unprivileged user namespaces) no command runs. The tool keeps
+ * every image under <CODEX_HOME>/generated_images/<thread id>/; only a PNG
+ * written after the run started counts, the newest one when there are several.
+ * @returns {string|null} absolute path of that image
+ */
+function imageFromCodexHome(threadId, startedMs) {
+  if (typeof threadId !== 'string' || !/^[A-Za-z0-9_-]+$/.test(threadId)) return null;
+  const home = process.env.CODEX_HOME || path.join(os.homedir(), '.codex');
+  const dir = path.join(home, 'generated_images', threadId);
+  let best = null;
+  try {
+    for (const name of fs.readdirSync(dir)) {
+      if (!/\.png$/i.test(name)) continue;
+      const file = path.join(dir, name);
+      const stat = fs.statSync(file);
+      if (!stat.isFile() || stat.mtimeMs < startedMs - 1000) continue;
+      if (!best || stat.mtimeMs > best.mtimeMs) best = { file, mtimeMs: stat.mtimeMs };
+    }
+  } catch (err) {
+    return null;
+  }
+  return best ? best.file : null;
+}
+
 function timeoutFromEnv() {
   const value = Number.parseInt(process.env.CODEX_IMAGE_TIMEOUT_MS || '', 10);
   return Number.isFinite(value) && value > 0 ? value : DEFAULT_TIMEOUT_MS;
@@ -410,6 +442,15 @@ const provider = {
       } catch (err) { /* keep what the event stream gave */ }
       const reply = parseReply(lastMessage);
 
+      let recovered = null;
+      if (!fs.existsSync(outputFile) && !run.cancelled) {
+        recovered = imageFromCodexHome(state.threadId, started);
+        if (recovered) {
+          fs.copyFileSync(recovered, outputFile);
+          tell(`codex: the image was not copied to the requested path; taken from ${recovered}`);
+        }
+      }
+
       if (!fs.existsSync(outputFile)) {
         // Out of quota: not a failed drawing. The request can go again once the limit resets.
         const quota = detectQuota(reply && typeof reply.notes === 'string' ? reply.notes : '', lastMessage, ...state.errors, run.stderr);
@@ -464,6 +505,7 @@ const provider = {
 
       const notes = [];
       if (sessionModel) notes.push(`Codex session model: ${sessionModel} (the image model is recorded separately).`);
+      if (recovered) notes.push('Codex did not copy the image to the requested path (its sandbox could not run the copy); it was taken from the folder where its image tool saves every image.');
       if (run.code !== 0) notes.push(`codex exec exited with code ${run.code} after saving the image.`);
       if (images.length && refs.count === null) {
         notes.push('Codex did not report how many reference images reached its image tool: check every identity against its sheet.');
